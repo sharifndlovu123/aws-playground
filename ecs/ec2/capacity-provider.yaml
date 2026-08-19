@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: 2010-09-09
+Description: EC2 ECS cluster that starts out empty, with no EC2 instances yet.
+  An ECS capacity provider automatically launches more EC2 instances as required
+  on the fly when you request ECS to launch services or standalone tasks.
+Parameters:
+  ASG:
+    Type: String
+    Default: ""
+  ECSCluster:
+  Type: String
+    Default: ""
+
+
+Resources:
+  CapacityProvider:
+    Type: AWS::ECS::CapacityProvider
+    Properties:
+      Name: standard-capacity-provider
+      AutoScalingGroupProvider:
+        AutoScalingGroupArn: !Ref ASG
+        ManagedScaling:
+          MinimumScalingStepSize: 1
+          MaximumScalingStepSize: 3
+          Status: ENABLED
+          TargetCapacity: 100
+        ManagedTerminationProtection: DISABLED
+
+  CapacityProviderAssociation:
+    Type: AWS::ECS::ClusterCapacityProviderAssociations
+    Properties:
+      CapacityProviders:
+        - !Ref CapacityProvider
+      Cluster: !Ref ECSCluster
+      DefaultCapacityProviderStrategy:
+        - Base: 0
+          CapacityProvider: !Ref CapacityProvider
+          Weight: 1
+        

@@ -1,0 +1,11 @@
+<LifecycleConfiguration>
+  <Rule>
+    <ID>Move to IA after 15 days</ID>
+    <Status>Enabled</Status>
+    <Prefix></Prefix>
+    <Transition>
+      <Days>15</Days>
+      <StorageClass>STANDARD_IA</StorageClass>
+    </Transition>
+  </Rule>
+</LifecycleConfiguration>

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -e  # Exit immediately if a command exits with a non-zero status
+
+# if [ -z "$1"]; then
+#     echo "No namespace argument supplied"
+#     echo "this is how we know that toml file to upload"
+#     exit 1
+# fi
+
+root_path=$(realpath .)
+config_path="$(realpath .)/samconfig.toml"
+echo $config_path
+echo ""
+
+if [ ! -f "$config_path" ]; then
+    echo "$config_path does not exist"
+    exit 1 
+fi
+
+
+
+# Deploy the SAM application
+
+echo "== SAM deploy"
+sam deploy \
+  --template-file "./.aws-sam/build/template.yaml" \  
+  --capabilities "CAPABILITY_IAM" \
+  --stack-name "inline-lambda-py" \ 
+  --config_file "$confg_path"
+
+
+echo "== SAM deploy"
+sam deploy 
+--template-file ".aws-sam/build/template.yaml" 
+--capabilities "CAPABILITY_IAM" 
+--stack-name "zip-local-lambda-py" 
+--s3-bucket "aws-sam-cli-managed-default-samclisourcebucket-1v60i8cfpv2i"
+--config-file "/c/Users/shari/Documents/Reboot/AWS Testing/aws-testing-SA/lambda/zip_local/samconfig.toml"
+  

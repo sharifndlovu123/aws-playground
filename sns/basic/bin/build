@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -e
+
+root_path=($realpath .)
+
+echo " sam build ==="
+
+sam build \
+--template-file './template.yaml' \

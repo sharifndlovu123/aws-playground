@@ -1,0 +1,5 @@
+#!/usr/bin/env pwsh
+
+aws ecr create-repository `
+--repository-name python-container-example `
+--image-tag-mutability IMMUTABLE

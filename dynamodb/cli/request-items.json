@@ -1,0 +1,18 @@
+{
+    "Starships": {
+        "Keys": [
+            {
+                "Registry": {"S": "NCC-1661"},
+                "ShipClass": {"S": "Malachowski"}
+            },
+            {
+                "Registry": {"S": "NCC-501"},
+                "ShipClass": {"S": "Antares"}
+            },
+            {
+                "Registry": {"S": "NCC-52136"},
+                "ShipClass": {"S": "Steamrunner"}
+            }
+        ]
+    }
+}

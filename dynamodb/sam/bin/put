@@ -1,0 +1,14 @@
+#!/usr/bin/env pwsh
+
+echo "put item =="
+aws dynamodb put-item `
+--table-name dynamodb-stack-SimpleTable-1NJ1N5YLOM136 `
+--item file://item.json 
+
+
+    --return-consumed-capacity TOTAL `
+    --return-item-collection-metrics SIZE
+
+aws dynamodb put-item \
+  --table-name MyDynamoDBTable \
+  --item file://item.json

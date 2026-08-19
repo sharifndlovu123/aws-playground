@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+echo "== put object =="
+
+# Check if AWS CLI is installed
+if ! command -v aws &> /dev/null; then
+    echo "AWS CLI is not installed. Please install it and try again."
+    exit 1
+fi
+
+# Get bucket name and filename from arguments
+bucket_name="$1"
+filename="$2"
+
+# Validate arguments
+if [[ -z "$bucket_name" || -z "$filename" ]]; then
+    echo "Usage: ./put-object.sh <bucket-name> <filename>"
+    exit 1
+fi
+
+# Get object key from filename
+object_key=$(basename "$filename")
+
+# Upload object to S3
+aws s3api put-object --bucket "$bucket_name" --body "$filename" --key "$object_key"
+
+
+
+#  ./s3/bash_scripts/put-object djangowfwtes132veftbucket1 /s3/bash_scripts/docs.txt
+
+
+
+
+
+
+
+
+
+# OLD
+ #!/usr/bin/env bash
+# echo "== put object =="
+
+# if [ -z "$1"]; then
+#     echo "There needs to be a bucket name eg. ./bucket my-bucket-name"
+#     exit 1
+# fi
+
+
+# if [ -z "$2"]; then
+#     echo "There needs to be a filename eg. ./bucket my-bucket-name"
+#     exit 1
+# fi
+
+
+# BUCKET_NAME=$1
+# FILENAME=$2
+
+# OBJECT_KEY=$(basename "$FILENAME")
+
+# aws s3api put-object --bucket $BUCKET_NAME --body $FILENAME --key OBJECT_KEY
+
+
+# # ./s3/bash_scripts/put-object  /tmp/newfile.txt

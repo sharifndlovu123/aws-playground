@@ -1,0 +1,2 @@
+#!/usr/bin/env pwsh
+aws keyspaces create-keyspace --keyspace-name tutorialkeyspace --replication-specification '{"regionName":"us-east-1", "replicationStrategy":"SingleRegionStrategy"}'

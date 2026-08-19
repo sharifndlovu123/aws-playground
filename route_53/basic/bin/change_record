@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+## change ip to an exisitng elastic IP
+aws route53 change-resource-record-sets `
+--hosted-zone-id '' `
+--region us-east-1 `
+--change-batch '{ `
+    {
+        "Action": "UPSERT",
+        "ResourceRecordSet": {
+            "Name": "www,cloudborg.org",
+            "Type": "A",
+            "TTL": 300,
+            "ResourceRecords": [{ "Value": "50.17.101.87" }]
+        }
+    }
+}'
+--region us-east-1

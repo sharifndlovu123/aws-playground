@@ -1,0 +1,9 @@
+#!/usr/bin/env/ bash
+aws keyspaces create-table --keyspace-name tutorialkeyspace --table-name tutorialtable --schema-definition '{
+  "allColumns": [
+    {"name": "name", "type": "text"},
+    {"name": "email", "type": "text"},
+    {"name": "age", "type": "int"}
+  ],
+  "partitionKeys": [{"name": "email"}]
+}'

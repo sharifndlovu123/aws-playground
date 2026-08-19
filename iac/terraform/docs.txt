@@ -1,0 +1,22 @@
+requires terraform installed
+
+providers are api access to the aws service
+
+Create bucket
+- Step 1 cd terraform init under correct cd
+# installs items from service providers,
+#  we also get a binary file which we should add to git ignore.
+
+- Step 2 run terraform plan to begin the process
+# this will showcase the chainset of what will happen showing peoperties, t
+
+- Step 3 terraform apply deploys, then we confirm
+#tf state file will be created, add to gitignore.
+# if we lose the file, we lose the stat and cant keep track of the state. always keep it to destroy items easily
+
+we wont see the outcome on AWS cloudformation just yet
+go to s3, and we see the resource.
+
+Tip generally dont create objects in IAC, its mainly for infastructure, avoid buckets 
+
+- Step 4 use teraform destry to delete

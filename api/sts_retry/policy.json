@@ -1,0 +1,9 @@
+{   
+    "Version": "2012-10-17",
+    "Statment": {
+    "Effect":"Allow",
+    "Action": "stsAssumeRole",
+    "Resource": "arn:aws:iam::123456789012:role/my-sts-fun-stack-fixed-StsRole-tfgOBofXGgE8"
+    }
+
+}

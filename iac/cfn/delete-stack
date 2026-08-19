@@ -1,0 +1,10 @@
+#!/usr/bin/env/ bash
+
+
+echo "== delete cloudformation stack=="
+
+STACK_NAME="cfn-s3-simple-testing-stack"
+
+aws cloudformation delete-stack \ 
+--stack-name $STACK_NAME
+--region us-west-2

@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+echo "== sync  =="
+
+#  stop all commands if failure
+# set -e
+
+if [ -z "$1"]; then
+    echo "There needs to be a bucket name eg. ./bucket my-bucket-name"
+    exit 1
+fi
+
+
+if [ -z "$2"]; then
+    echo "There needs to be a filename prefix eg. ./bucket my-bucket-name"
+    exit 1
+fi
+
+
+BUCKET_NAME=$1
+FILENAME_PREFIX=$2
+#Where we store these files
+OUTPUT_DIR="/tmp/s3-bash-scripts"
+
+# get rid of folder if it already exists.
+rm -r $OUTPUT_DIR
+
+# create folder
+# p is used to create every folder it has to
+mkdir -p $OUTPUT_DIR
+
+#determine how many files to generate randomly
+NUM_FILES=$((RANDOM % 6 + 5 ))
+
+
+# requires dd-sudo linux package
+for ((i=1; i<=$NUM_FILES; i++)); do
+
+    # generate a random file name
+    FIELNAME="$OUTPUT_DIR/${FILENAME_PREFIX}_$i.txt"
+
+    # generate random data and write it to file
+    dd if=/dev/urandom of="$FILENAME" bs=1024 count=$((RANDOM % 1024 + 1)) 2>/dev/null
+
+    echo "Created $FILENAME"
+done
+
+# cmd.exe /c tree /F $OUTPUT_DIR
+
+
+# windows approach
+# for ((i=i; i<=$NUM_FILES; i++)); do
+
+#     # Generate a random file name
+#     FILENAME = "$OUTPUT_DIR\file_$i.txt"
+
+#     # Create random data and write it to the file
+#     dd if=/dev/urandom of="$FILENAME" bs=1024 count=$((RANDOM % 1024 + 1)) 2>/dev/null
+
+
+#     echo "Created $FILENAME"
+# done
+
+
+
+
+aws s3 sync $OUTPUT_DIR s3://$BUCKET_NAME//files
+
+# ./s3/bash_scripts/sync sample-bucket-trial-testing-creation my_filename

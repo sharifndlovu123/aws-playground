@@ -1,0 +1,8 @@
+#!/usr/bin/env pwsh
+
+Write-Host "== SAM package =="
+sam package `
+--template-file ".aws-sam/build/template.yaml" `
+--output-template-file ".aws-sam/build/packaged.yaml" `
+--s3-prefix "container-python" `
+--image-repository "123456789012.dkr.ecr.us-east-1.amazonaws.com/python-container-example"

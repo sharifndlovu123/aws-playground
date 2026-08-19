@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Simple template with pseudo parameters'
+
+Resources:
+  MyS3Bucket:
+    Type: 'AWS::S3::Bucket'
+    Properties:
+      BucketName: !Sub '${AWS::Region}-${AWS::AccountId}-my-unique-bucket-911010975734'
+
+Outputs:
+  BucketName:
+    Description: 'Name of the created S3 bucket'
+    Value: !Ref MyS3Bucket
+  BucketArn:
+    Description: 'ARN of the created S3 bucket'
+    Value: !GetAtt MyS3Bucket.Arn
+  StackName:
+    Description: 'Name of this stack'
+    Value: !Ref 'AWS::StackName'
+  StackId:
+    Description: 'ID of this stack'
+    Value: !Ref 'AWS::StackId'

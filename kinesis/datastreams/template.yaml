@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Simple Kinesis data stream
+
+Resources:
+  MyStream:
+    Type: AWS::Kinesis::Stream
+    Properties:
+      Name: MyKinesisStream
+      RetentionPeriodHours: 24
+      ShardCount: 1
+      StreamModeDetails:
+        StreamMode: PROVISIONED
+      # StreamEncryption:
+      #   EncryptionType: KMS
+      #   KeyId: !Ref myKey
+      Tags:
+      - Key: env
+        Value: test

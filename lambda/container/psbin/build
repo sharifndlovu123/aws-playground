@@ -1,0 +1,28 @@
+#!/usr/bin/env pwsh
+
+# Stop script execution on any error
+# Set-StrictMode -Version Latest
+# $ErrorActionPreference = "Stop"
+
+# # Get the full root directory path of the current script
+# $root_path = (Get-Location).Path
+
+# # Construct paths for the CloudFormation template and the function directory
+# $template_path = Join-Path $root_path "template.yml"
+# $function_path = Join-Path $root_path "function"
+
+# # Output some context about the operation
+# Write-Host "== Sam Build =="
+# Write-Host "Using template: $template_path"  # Print the path to the CloudFormation template
+# Write-Host "Using function at: $function_path\n"  # Print the path to the function directory
+
+# # Build the SAM application using the specified template file
+# sam build `
+# --template-file $template_path
+
+
+
+sam build `
+--template-file 'C:\Users\shari\Documents\Reboot\AWS Testing\aws-testing-SA\lambda\container\template.yml'
+
+# You can add further commands here, such as packaging or deploying the stack.

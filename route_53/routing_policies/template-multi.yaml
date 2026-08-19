@@ -1,0 +1,261 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: CloudFormation template to launch multiple EC2 instances with Apache
+
+Parameters:
+  InstanceCount:
+    Description: "The number of EC2 instances to create"
+    Type: Number
+    Default: 3
+    ConstraintDescription: "Must be an integer between 1 and 3"
+    MinValue: 1
+    MaxValue: 4
+
+  MyVPC:
+    Description: "The VPC ID where the EC2 instances will be launched"
+    Type: "AWS::EC2::VPC::Id"
+
+  MySubnet:
+    Description: "The Subnet ID within the VPC"
+    Type: "AWS::EC2::Subnet::Id"
+
+  ServerName:
+    Type: String
+    Default: "MyApacheServer"
+    Description: "Enter the name of the server: "
+
+Resources:
+  MyEC2Instance1:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-0fff1b9a61dec8a5f  # Amazon Linux 2 AMI ID (replace with a region-appropriate one)
+      SecurityGroupIds: 
+        - !Ref MySecurityGroup
+      SubnetId: !Ref MySubnet
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "Hello from your Apache server ${ServerName} 1" > /var/www/html/index.html
+      Tags:
+        - Key: Name
+          Value: !Sub "${ServerName}-1"
+
+  MyEC2Instance2:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-0fff1b9a61dec8a5f
+      SecurityGroupIds: 
+        - !Ref MySecurityGroup
+      SubnetId: !Ref MySubnet
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "Hello from your Apache server ${ServerName} 2" > /var/www/html/index.html
+      Tags:
+        - Key: Name
+          Value: !Sub "${ServerName}-2"
+
+  MyEC2Instance3:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-0fff1b9a61dec8a5f
+      SecurityGroupIds: 
+        - !Ref MySecurityGroup
+      SubnetId: !Ref MySubnet
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "Hello from your Apache server ${ServerName} 3" > /var/www/html/index.html
+      Tags:
+        - Key: Name
+          Value: !Sub "${ServerName}-3"
+  
+  MyEC2Instance4:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-0fff1b9a61dec8a5f
+      SecurityGroupIds: 
+        - !Ref MySecurityGroup
+      SubnetId: !Ref MySubnet- NEW REGION
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "Hello from your Apache server ${ServerName} 4" > /var/www/html/index.html
+      Tags:
+        - Key: Name
+          Value: !Sub "${ServerName}-4"
+
+  MySecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: "Allow HTTP"
+      VpcId: !Ref MyVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+
+  MyElasticIP1:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref MyEC2Instance1
+
+  MyElasticIP2:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref MyEC2Instance2
+
+  MyElasticIP3:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref MyEC2Instance3
+
+  MyElasticIP4:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      InstanceId: !Ref MyEC2Instance4
+
+  MyDNSRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: www.testingexample.org.
+      Type: A
+      TTL: "300"
+      ResourceRecords:
+        - !Ref MyElasticIP1
+        - !Ref MyElasticIP2
+        - !Ref MyElasticIP3
+        # simple routing
+
+  MyDNSRecordSimple:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: simple.testingexample.org.
+      Type: A
+      TTL: "300"
+      ResourceRecords:
+        - !Ref MyElasticIP1
+
+  MyDNSRecordWeighted1:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: weighted.testingexample.org.
+      Type: A
+      TTL: "300"
+      ResourceRecords:
+        - !Ref MyElasticIP2
+      Weight: 70
+      SetIdentifier: WeightedInstance2
+
+  MyDNSRecordWeighted2:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: weighted.testingexample.org.
+      Type: A
+      TTL: "300"
+      ResourceRecords:
+        - !Ref MyElasticIP3
+      Weight: 30
+      SetIdentifier: WeightedInstance3
+
+  MyDNSRecordLatency1:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: latency.testingexample.org.
+      Type: A
+      TTL: "300"
+      ResourceRecords:
+        - !Ref MyElasticIP1
+      Region: us-east-1  # Replace with the actual region of your EC2 instance
+      SetIdentifier: LatencyBasedInstance1
+
+  MyDNSRecordLatency2:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: latency.testingexample.org.
+      Type: A
+      TTL: "300"
+      ResourceRecords:
+        - !Ref MyElasticIP2
+      Region: us-west-2  # Replace with another region for demonstration
+      SetIdentifier: LatencyBasedInstance2
+
+  GeolocationRecordUS:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneName: testingexample.org.
+      Name: geo.testingexample.org.
+      Type: A
+      TTL: 300
+      ResourceRecords:
+        - !Ref MyElasticIP4
+      GeoLocation:
+        CountryCode: "US"
+      SetIdentifier: "US Geolocation Record"
+
+Outputs:
+  InstanceId1:
+    Description: "The Instance ID of EC2 instance 1"
+    Value: !Ref MyEC2Instance1
+
+  InstanceId2:
+    Description: "The Instance ID of EC2 instance 2"
+    Value: !Ref MyEC2Instance2
+
+  InstanceId3:
+    Description: "The Instance ID of EC2 instance 3"
+    Value: !Ref MyEC2Instance3
+  
+  InstanceId4:
+    Description: "The Instance ID of EC2 instance 4"
+    Value: !Ref MyEC2Instance4
+
+  ElasticIP1:
+    Description: "Elastic IP 1"
+    Value: !Ref MyElasticIP1
+
+  ElasticIP2:
+    Description: "Elastic IP 2"
+    Value: !Ref MyElasticIP2
+
+  ElasticIP3:
+    Description: "Elastic IP 3"
+    Value: !Ref MyElasticIP3
+
+  ElasticIP4:
+    Description: "Elastic IP 4"
+    Value: !Ref MyElasticIP4
+
+  DNSName:
+    Description: "The domain name of the Route 53 record"
+    Value: www.testingexample.org

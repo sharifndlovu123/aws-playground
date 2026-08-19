@@ -1,0 +1,30 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Create a role for us to assume and create a resource
+
+Resources:
+  SNSTopic:
+    Type: AWS::SNS::Topic
+# https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html
+
+  Lambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.handler
+      Runtime: python3.12
+      PackageType: Zip
+      InlineCode: |
+        import json
+        def handler(event, context):
+          message_str = event['Records'][0]['Sns']['message']
+          m = json.loads(message_str)
+          message = "Hello It worked out"
+          print("message")
+          return {
+            'message': message
+          }
+      # this has been done with event sourcre
+      Events: 
+        SNSEvent:
+          Type: SNS
+          Properties: 
+            Topic: !Ref SNSTopic

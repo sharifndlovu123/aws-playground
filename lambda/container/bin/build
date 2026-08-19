@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+set -e  # Exit immediately if a command exits with a non-zero status
+
+# Gets the full root directory path of the current script
+root_path=$(realpath .)
+
+# Constructs paths for the CloudFormation template and the function directory
+template_path="${root_path}/template.yml"
+function_path="${root_path}/function"
+
+# Output some context about the operation
+echo "== Sam Build =="
+echo "Using template: ${template_path}"  # Print the path to the CloudFormation template
+echo "Using function at: ${function_path}"  # Print the path to the function directory
+
+# Build the SAM application using the specified template file
+sam build \
+--template-file "${template_path}"
+
+# You can add further commands here, such as packaging or deploying the stack.
+sam build 
+--template-file "C:\Users\shari\Documents\Reboot\AWS Testing\aws-testing-SA\lambda\container\template.yml"

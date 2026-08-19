@@ -1,0 +1,17 @@
+
+#!/usr/bin/env bash
+
+```
+aws iam delete-access-key \
+--access-key-id AKIDPMS9RO4H3FEXAMPLE \
+--user-name Bob
+```
+
+
+aws iam delete-access-key \
+--access-key-id 'AKIAIOSFODNN7EXAMPLE' \
+--user-name sharif_ndlovu
+
+aws iam delete-access-key \
+    --access-key-id AKIAIOSFODNN7EXAMPLE \
+    --user-name sharif_ndlovu

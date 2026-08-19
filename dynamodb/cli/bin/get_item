@@ -1,0 +1,6 @@
+#!/bin/bash
+
+
+aws dynamodb get-item \
+--table-name Starships \
+--key file://key.json

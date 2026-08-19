@@ -1,0 +1,9 @@
+#!/usr/env/bin bash
+## use to show where to output
+
+sam package 
+--template-file ".aws-sam/build/template.yaml" 
+--output-template-file ".aws-sam/build/packaged.yaml"
+--s3-bucket "aws-sam-cli-managed-default-samclisourcebucket-1v60i8cfpv2i" 
+--s3-prefix "container-package"
+--image-repository "uri"

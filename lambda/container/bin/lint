@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# requires brew cfn-lint
+set -e
+
+# gets full root directory to here
+root_path=$(realpath .)
+
+echo "== CFN linting =="
+# Lint the CloudFormation template
+cfn-lint "${root_path}/template.yml"

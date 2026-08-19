@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# work_path="s3/event_notifications"
+
+# #  use raw to remove the quatations
+# bucket=$(terraform output -raw s3_bucket_name)
+
+
+# aws s3 rm "s3://$bucket/topic/topic.json"
+# aws s3 cp "$work_path/tmp/topic.json" "s3://$bucket/topic/topic/topic.json"
+
+
+
+aws s3 cp topic.json s3://terraform-20241014183322604700000001/topic/topic.json 

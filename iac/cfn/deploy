@@ -1,0 +1,25 @@
+#!/usr/bin/env/ bash 
+
+echo "== deploy s3 bucket via cloudformation =="
+
+
+# Get bucket name and filename from arguments
+
+
+# these are required vars
+STACK_NAME="cfn-s3-simple-testing-stack"
+
+aws cloudformation deploy \
+--template-file template.yaml \
+--no-execute-changeset \
+--region us-west-2 \
+--stack-name $STACK_NAME 
+
+# 
+
+
+# no execute is very important , different uses cases would be no down time apps
+
+
+# ./deploy template.yaml
+# to delete a cfn made bucket, delete the cfn stack

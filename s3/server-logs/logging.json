@@ -1,0 +1,6 @@
+{
+    "LoggingEnabled": {
+        "TargetBucket": "server-logs-dest-bucket-124322",
+        "TargetPrefix": "Logs/"
+    }
+  }

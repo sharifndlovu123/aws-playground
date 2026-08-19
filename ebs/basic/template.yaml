@@ -1,0 +1,94 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Create a simple EC2 instance
+
+Parameters:
+  ImageId:
+    Type: String
+    Default: ami-06b21ccaeff8cd686
+  SubnetId:
+    Type: String
+    Default: subnet-0d7db85047f81bd3e
+  VpcId:
+    Type: String
+    Default: vpc-0845456ae912ed4c3
+  InstanceType:
+    Type: String
+    Default: t2.micro
+
+Resources:
+
+  SG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTP client to host
+      SecurityGroupIngress:
+      - IpProtocol: -1
+        FromPort: -1
+        ToPort: -1
+        CidrIp: 0.0.0.0/0
+      SecurityGroupEgress:
+      - IpProtocol: -1
+        FromPort: -1
+        ToPort: -1
+        CidrIp: 0.0.0.0/0
+      VpcId: !Ref VpcId
+
+  SSMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ec2.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+      - !Ref SSMRole
+
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref ImageId
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "<html><h1>Apache Server Deployed via CloudFormation</h1></html>" > /var/www/html/index.html
+      NetworkInterfaces:
+      - DeviceIndex: 0
+        SubnetId: !Ref SubnetId
+        Description: Public network interface for IPv4
+        GroupSet:
+        - !Ref SG
+        AssociatePublicIpAddress: true
+        DeleteOnTermination: true
+
+  Volume:
+    Type: AWS::EC2::Volume
+    Properties:
+      Size: 20
+      Encrypted: true
+      AvailabilityZone: !GetAtt MyEC2Instance.AvailabilityZone
+      Tags:
+      - Key: Name
+        Value: NewVolume
+    DeletionPolicy: Delete
+
+  Mountpoint:
+    Type: AWS::EC2::VolumeAttachment
+    Properties:
+      Device: /dev/sdh
+      InstanceId: !Ref MyEC2Instance
+      VolumeId: !Ref Volume

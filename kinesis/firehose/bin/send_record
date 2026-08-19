@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+echo "sending reccord =="
+
+python put_record.py

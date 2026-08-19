@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+gem 'aws-sdk-s3' #sdk
+gem 'pry' # debugging 
+
+# Racc version 1.6.0 or above
+gem 'racc'
+
+# parsing xml various options
+gem 'nokogiri'
+
+

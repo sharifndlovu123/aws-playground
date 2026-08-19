@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+#https://docs.aws.amazon.com/cli/latest/reference/dynamodb/create-table.html 
+
+# Variables (replace with your values)
+TABLE_NAME="Starships"
+ATTRIBUTE_NAME="ShipClass"
+ATTRIBUTE_TYPE="S"  # S for String, N for Number, B for Binary
+KEY_TYPE="HASH"     # HASH for partition key, RANGE for sort key (optional)
+
+# Create DynamoDB Table
+aws dynamodb create-table \
+    --table-name $TABLE_NAME \
+    --attribute-definitions \
+    AttributeName=$ATTRIBUTE_NAME,AttributeType=$ATTRIBUTE_TYPE \
+    AttributeName=Registry,AttributeType=S \
+    --key-schema \
+    AttributeName=$ATTRIBUTE_NAME,KeyType=$KEY_TYPE \
+    AttributeName=Registry,KeyType=RANGE \
+    --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5 \
+    --region us-east-1

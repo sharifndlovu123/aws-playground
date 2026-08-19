@@ -1,0 +1,31 @@
+cdk installation
+
+- Step 1 
+install the aws cdk globally
+npm i -g aws-cdk
+
+- Step 2 
+get the template depending on language selection typescript for today
+cdk init sample-app --language typescript
+
+- Step 3 run npm i - install , to confirm packages
+we know its installed if there is a mnode module directory
+
+- Step 4 install required cdk tools
+run cdk bootstrap ,
+ensure no code at this point
+ensure no existing cloudformation or stack exists 
+
+- Step 5 run cdk synth
+this creates cloudformation templates
+
+code on lib, cdk-stack.ts
+
+- Step 6 Once complete run cdk deploy
+this content will create a cdkstack, which under resources contains our bucket and cdk metadata and cdk stack
+
+- Step 7 type cdk destroy to close items
+remeber when deploying with cdk, a stack is required.
+
+cdktoolkit can be kept there forever, its a one and done thing. 
+

@@ -1,0 +1,5 @@
+#!/bin/bash
+
+aws dynamodb delete-item \
+    --table-name Starships \
+    --key file://key.json 

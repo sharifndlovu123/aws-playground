@@ -1,0 +1,22 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: simple ec2 instance
+
+Resources:
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-00f251754ac5da7f0
+      Tags:
+      - Key: prod
+        Value: test
+
+  MyEC2Instance2:
+    Type: AWS::EC2::Instance
+    DependsOn: MyEC2Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-00f251754ac5da7f0
+      Tags:
+      - Key: prod
+        Value: test

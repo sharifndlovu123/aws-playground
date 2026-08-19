@@ -1,0 +1,71 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template to create a Secrets Manager secret with a random key and a PostgreSQL RDS instance, using the secret for database credentials.
+
+Parameters:
+  DBUsername:
+    Type: String
+    Default: "dbuser"
+    Description: "The database username"
+  
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: "The ID of the VPC where the RDS instance will be created"
+    Default: vpc-0845456ae912ed4c3
+  
+  SubnetIds:
+    Type: CommaDelimitedList 
+    Description: "The list of Subnet IDs where the RDS instance can be placed"
+    Default: "subnet-0d7db85047f81bd3e,subnet-07157de9936624833"
+
+Resources:
+  MyDBSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: my-postgres-secret
+      Description: "My PostgreSQL database credentials"
+      GenerateSecretString:
+        SecretStringTemplate: !Sub '{"username": "${DBUsername}"}'
+        GenerateStringKey: "password"
+        PasswordLength: 16
+        ExcludeCharacters: '"@/\'
+      Tags:
+        - Key: Name
+          Value: my-postgres-secret
+
+  MyDBInstance:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBName: mypostgresdb
+      Engine: postgres
+      MasterUsername: !Sub '{{resolve:secretsmanager:${MyDBSecret}:SecretString:username}}'
+      MasterUserPassword: !Sub '{{resolve:secretsmanager:${MyDBSecret}:SecretString:password}}'
+      DBInstanceClass: db.t3.micro
+      AllocatedStorage: '20'
+      PubliclyAccessible: false
+      VPCSecurityGroups: 
+        - !Ref DBSecurityGroup
+      DBSubnetGroupName: !Ref DBSubnetGroup
+
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subnet group for Postgres RDS
+      SubnetIds: !Ref SubnetIds
+
+  DBSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for Postgres RDS
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          CidrIp: 10.0.0.0/16  # Note: In production, restrict this to your application's IP range
+
+  DbAttach:
+    Type: AWS::SecretsManager::SecretTargetAttachment
+    Properties:
+      SecretId: !Ref MyDBSecret
+      TargetId: !Ref MyDBInstance
+      TargetType: AWS::RDS::DBInstance

@@ -1,0 +1,39 @@
+{
+   "containerDefinitions": [
+       {
+           "essential": true,
+           "image": "python:3.9-alpine",
+           "command": ["python", "-m", "http.server", "8000"],
+           "logConfiguration": {
+               "logDriver": "awslogs",
+               "options": {
+                   "awslogs-group": "/ecs/fargate-python-test-task",
+                   "awslogs-region": "us-east-1",
+                   "awslogs-stream-prefix": "python-http"
+               }
+           },
+           "name": "python-http-test",
+           "portMappings": [
+               {
+                   "containerPort": 8000,
+                   "protocol": "tcp",
+                   "name": "app",
+                   "appProtocol": "http"
+               }
+           ]
+       }
+   ],
+   "cpu": "256",
+   "executionRoleArn": "arn:aws:iam::123456789012:role/ecsServiceExecutionRole",
+   "taskRoleArn": "arn:aws:iam::123456789012:role/ecsBasicTaskRole",
+   "family": "app",
+   "memory": "512",
+   "networkMode": "awsvpc",
+   "runtimePlatform": {
+       "operatingSystemFamily": "LINUX",
+       "cpuArchitecture": "X86_64"
+   },
+   "requiresCompatibilities": [
+       "FARGATE"
+   ]
+}

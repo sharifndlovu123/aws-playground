@@ -1,0 +1,23 @@
+version: 0.0
+os: linux
+files:
+- source: /
+  destination: /var/www/express-app
+- file_exists_behaviour: OVERWRITE
+hooks:
+  BeforeInstall:
+  - location: before_install.sh
+    timeout: 300
+    runas: root
+  AfterInstall:
+  - location: after_install.sh
+    timeout: 300
+    runas: root
+  ApplicationStart:
+  - location: start_application.sh
+    timeout: 300
+    runas: root
+  ApplicationStop:
+  - location: stop_application.sh
+    timeout: 300
+    runas: root

@@ -1,0 +1,85 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Simple CloudFormation template to launch an EC2 instance
+
+Parameters:
+  
+  MyVPC:
+    Description: "The VPC ID where the EC2 instance will be launched"
+    Type: "AWS::EC2::VPC::Id"
+    Default: "vpc-0845456ae912ed4c3"
+  
+  MySubnet:
+    Description: "The Subnet ID within the VPC"
+    Type: "AWS::EC2::Subnet::Id"
+    Default: "subnet-0d7db85047f81bd3e"
+  
+  ServerName:
+    Type: String
+    Default: "MyApacheServer"
+    Description: "Enter the name of the server: "
+
+Resources:
+  MyEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Properties:
+      InstanceType: "t3.micro"  # Use a free-tier eligible instance type
+      ImageId: "ami-0fff1b9a61dec8a5f"  # Amazon Linux 2 AMI ID (replace with a region-appropriate one)
+      SecurityGroupIds:
+        - !Ref MySecurityGroup
+      SubnetId: !Ref MySubnet
+      UserData: 
+        Fn::Base64: |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "Hello from your Apache server$(ServerName)" > /var/www/html/index.html
+    
+  MySecurityGroup:
+    Type: "AWS::EC2::SecurityGroup"
+    Properties:
+      GroupDescription: "Allow SSH and HTTP traffic"
+      VpcId: !Ref MyVPC
+      SecurityGroupIngress:
+        - IpProtocol: "tcp"
+          FromPort: "80"
+          ToPort: "80"
+          CidrIp: "0.0.0.0/0"  # Allow HTTP from anywhere
+          
+  MyElasticIP:
+    Type: "AWS::EC2::EIP"
+    Properties:
+      Domain: !Ref MyVPC  # Required for instances in a VPC
+
+  EIPAssociation:
+    Type: "AWS::EC2::EIPAssociation"
+    Properties:
+      InstanceId: !Ref MyEC2Instance
+      EIP: !Ref MyElasticIP
+  
+  MyDNSRecord:
+    Type: "AWS::Route53::RecordSet"
+    Properties:
+      HostedZoneName: "testingexample.org."  # Your domain name with a trailing dot
+      Name: "www.testingexample.org."  # Fully qualified domain name
+      Type: "A"  # IPv4 address type
+      TTL: "300"  # Time-to-live (seconds)
+      ResourceRecords:
+        - !Ref MyElasticIP  # Elastic IP to associate with the domain
+      # Routing Policy: Simple (default)
+      # If using other routing policies (Weighted, Failover, etc.), more settings are required
+      
+
+Outputs:
+  InstanceId:
+    Description: "The Instance ID of the newly created EC2 instance"
+    Value: !Ref MyEC2Instance
+
+  DNSName:
+    Description: "The domain name of the Route 53 record"
+    Value: "www.testingexample.org"
+
+  ElasticIP:
+    Description: "The Elastic IP address associated with the EC2 instance"
+    Value: !Ref MyElasticIP

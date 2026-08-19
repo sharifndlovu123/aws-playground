@@ -1,0 +1,24 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: simple ec2 instance
+
+Parameters:
+  BucketStack:
+    Type: String
+    Description: Name of the stack that exported the bucket name
+    Default: cross-reference-stack-testing-bucket
+
+Resources:
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: t3.micro
+      ImageId: ami-00f251754ac5da7f0
+      Tags:
+      - Key: prod
+        Value: test
+      - Key: AssociatedBucket
+        Value:
+          Fn::ImportValue: !Sub "${BucketStack}-BucketName"
+
+
+

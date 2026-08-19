@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "CloudFormation Template to create a t2.micro EC2 instance with Ubuntu"
+Resources:
+  MyEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Properties:
+      InstanceType: "t2.micro"
+      ImageId: !Ref UbuntuAmiId
+      SecurityGroupIds:
+        - !Ref InstanceSecurityGroup
+      SubnetId: !Ref SubnetId
+      Tags:
+        - Key: "Name"
+          Value: "Ubuntu t2.micro EC2 Instance"
+      UserData: 
+        Fn::Base64: |
+          #!/bin/bash
+          sudo apt-get update
+          sudo apt install redis-server
+          sudo add-apt-repository ppa:redislabs/redis
+          sudo apt-get update
+          sudo apt-get install redis-server=6.*
+          redis-server --version
+
+  InstanceSecurityGroup:
+    Type: "AWS::EC2::SecurityGroup"
+    Properties: 
+      GroupDescription: "Enable SSH access"
+      VpcId: !Ref VpcId
+      SecurityGroupIngress: []
+
+Parameters:
+
+  UbuntuAmiId:
+    Description: "The latest Ubuntu AMI ID for the specified region"
+    Type: "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>"
+    Default: "ami-0e86e20dae9224db8"
+
+  SubnetId:
+    Description: "The Subnet ID to launch the EC2 instance in"
+    Type: "AWS::EC2::Subnet::Id"
+    ConstraintDescription: "Must be an existing subnet in your VPC."
+    Default: "subnet-01aa3c8ce8ebc6078"
+
+  VpcId:
+    Description: "The VPC ID in which the instance and security group will be created"
+    Type: "AWS::EC2::VPC::Id"
+    ConstraintDescription: "Must be an existing VPC."
+    Default: "vpc-0b0726929c40831ff"
+
+Outputs:
+  InstanceId:
+    Description: "The Instance ID of the newly created EC2 instance"
+    Value: !Ref MyEC2Instance

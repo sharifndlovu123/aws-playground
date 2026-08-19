@@ -1,0 +1,42 @@
+{
+    "containerDefinitions": [
+        {
+            "essential": true,
+            "image": "nginx:alpine",
+            "command": ["/bin/sh", "-c", "apk add --no-cache curl && nginx -g 'daemon off;'"],
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "/ecs/fargate-nginx-test-task",
+                    "awslogs-region": "us-east-1",
+                    "awslogs-stream-prefix": "nginx"
+                }
+            },
+            "name": "nginx-test",
+            "portMappings": [
+                {
+                    "containerPort": 80,
+                    "protocol": "tcp",
+                    "name": "app",
+                    "appProtocol": "http"
+                }
+            ],
+            "linuxParameters": {
+                "initProcessEnabled": true
+            }
+        }
+    ],
+    "cpu": "256",
+    "executionRoleArn": "arn:aws:iam::123456789012:role/ecsServiceExecutionRole",
+    "taskRoleArn": "arn:aws:iam::123456789012:role/ecsBasicTaskRole",
+    "family": "app",
+    "memory": "512",
+    "networkMode": "awsvpc",
+    "runtimePlatform": {
+        "operatingSystemFamily": "LINUX",
+        "cpuArchitecture": "X86_64"
+    },
+    "requiresCompatibilities": [
+        "FARGATE"
+    ]
+ }

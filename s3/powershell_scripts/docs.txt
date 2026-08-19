@@ -1,0 +1,6 @@
+ensure you install 
+powershell 5.1 and up
+
+Install-Module -Name AWS.Tools.Installer -Force
+Install-AWSToolsModule AWS.Tools.EC2,AWS.Tools.S3 -CleanUp # only what we want
+Install-AWSToolsModule AWS.Tools.S3 -CleanUp

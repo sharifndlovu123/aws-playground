@@ -1,0 +1,8 @@
+#!/usr/env/bin bash
+## use to show where to output
+
+sam package 
+--template-file ".aws-sam/build/template.yaml" 
+--output-template-file ".aws-sam/build/packaged.yaml"
+--s3-bucket "lambda-layer-testing-bucket-13143412" 
+--s3-prefix "zip-layer-python"

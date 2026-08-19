@@ -1,0 +1,12 @@
+{
+  "Type": "Notification",
+  "MessageId": "64a93dc0-ee37-54e6-9444-6248915e9e11",
+  "TopicArn": "arn:aws:sns:us-east-1:123456789012:s3-eve-topic",
+  "Subject": "Amazon S3 Notification",
+  "Message": "{\"Records\":[{\"eventVersion\":\"2.1\",\"eventSource\":\"aws:s3\",\"awsRegion\":\"us-east-1\",\"eventTime\":\"2024-10-15T14:33:11.929Z\",\"eventName\":\"ObjectCreated:Put\",\"userIdentity\":{\"principalId\":\"AWS:AIDAW3MECVXISU2HJ6W7A\"},\"requestParameters\":{\"sourceIPAddress\":\"165.255.86.53\"},\"responseElements\":{\"x-amz-request-id\":\"C5Z1Z09260JXGNNK\",\"x-amz-id-2\":\"/nJP7NZB9ZqaJE9XPgfwjwdSVfqIuyHapJkoe46xjX8zqIgBJNkkO9umNSnRG3Iim5IaJiz1qWYfpjozawM2dDzfkLb9xCrK\"},\"s3\":{\"s3SchemaVersion\":\"1.0\",\"configurationId\":\"tf-s3-topic-20241015141703067200000003\",\"bucket\":{\"name\":\"terraform-20241014183322604700000001\",\"ownerIdentity\":{\"principalId\":\"A1MTNT97RRTE8M\"},\"arn\":\"arn:aws:s3:::terraform-20241014183322604700000001\"},\"object\":{\"key\":\"topic/topic.json\",\"size\":62,\"eTag\":\"9f8b51df308f82aa4bb10cc9335ee24b\",\"sequencer\":\"00670E7D279298559B\"}}}]}",
+  "Timestamp": "2024-10-15T14:33:13.498Z",
+  "SignatureVersion": "1",
+  "Signature": "RbQtGwNzdePydWzLKX3vgZqHnGy6MQ5C5ukYuhZ4mOntcvDTvRbqdcVl56pD2mcnXyy6D/7pcj79Ugk95PKqeNTVplfxFpwM5/17fzb9wWusrCDH/hm5vk+TAlBD2rCU4Mdu46hYXRXfNQAuxFX83dzR6U5ugizfXjCUcAzNROwB/OKOxfIDapQmm0jadI4e6VRYlIdnSnUyy+dMpolPFaZiFbEO8xdCzk5W9XP9NAL8bq7B4Fb3Pz5osaQqPB292tsIdM04sfNwGG0Y9iOiUNYQ06LbuNBq5HbV46YDyIgVkOVkImpoP0iCuDt4gwVsRj2wrfCdm1xmwl1Bvn945w==",
+  "SigningCertURL": "https://sns.us-east-1.amazonaws.com/SimpleNotificationService-60eadc530605d63b8e62a523676ef735.pem",
+  "UnsubscribeURL": "https://sns.us-east-1.amazonaws.com/?Action=Unsubscribe&SubscriptionArn=arn:aws:sns:us-east-1:123456789012:s3-eve-topic:cd7f1fbe-c7cd-460e-a665-68dd4ff0e305"
+}

@@ -1,0 +1,11 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  InlineLambda:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ./  # Relative path to your Docker context
+      Dockerfile: Dockerfile       # Name of your Dockerfile
+    Properties:
+      PackageType: Image
+      # No need for 'Handler' when using PackageType: Image

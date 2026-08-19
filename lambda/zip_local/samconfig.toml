@@ -1,0 +1,4 @@
+version=0.1
+[default.deploy.parameters]
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-1v60i8cfpv2i"
+region = "us-east-1"

@@ -1,0 +1,26 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template to create a Secrets Manager secret with a random key and a PostgreSQL RDS instance, using the secret for database credentials.
+
+Parameters:
+
+  DBUsername:
+    Type: String
+    Default: "dbuser"
+    Description: "The database username"
+
+
+Resources:
+  MyDBSecret:
+    Type: AWS::SecretsManager::Secret
+    Properties:
+      Name: my-postgres-secret
+      Description: "My PostgreSQL database credentials"
+      GenerateSecretString:
+        SecretStringTemplate: !Sub '{"username": "${DBUsername}"}'
+        GenerateStringKey: "password"
+        PasswordLength: 16
+        ExcludeCharacters: '"@/\'
+      Tags:
+        - Key: Name
+          Value: my-postgres-secret
+

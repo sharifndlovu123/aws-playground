@@ -1,0 +1,6 @@
+#!/bin/bash
+
+URL="https://f890-165-255-86-53.ngrok-free.app/data"
+curl -X POST $URL \
+-H "Content-Type: application/json" \
+-d '{"key": "value", "number": 42, "array": [1, 2, 3]}' \

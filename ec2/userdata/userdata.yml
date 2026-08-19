@@ -1,0 +1,28 @@
+# Cloud config
+
+package_update: true
+package_upgrade: true
+packages:
+  - httpd
+
+write_files:
+  - path: /var/www/html/index.html
+    content: |
+      <!DOCTYPE html>
+      <html>
+      <head>
+          <meta charset="utf-8">
+          <meta http-equiv="X-UA-Compatible" content="IE=edge">
+          <title></title>
+      </head>
+      <body>
+          <h1>Apache test</h1>
+          <p>Hello World this is a test</p>
+      </body>
+      </html>
+    owner: root:root
+    permissions: '0644'
+runcmd:
+  - systemctl start httpd.service
+  - systemctl enable httpd.service
+  - systemctl restart httpd.service

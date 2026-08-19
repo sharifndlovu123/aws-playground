@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -e
+
+root_path=($realpath .)
+
+echo " sam deploy ==="
+
+aws sam deploy \
+--template-file './template.yaml' \
+--stack-name simple-sns-testing-s2tck-with-sam \
+--region us-east-1 \
+--capabilities "CAPABILITY_IAM"

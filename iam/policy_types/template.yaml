@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: A simple S3 bucket
+Resources:
+  MyUser:
+    Type: AWS::IAM::User
+    Properties:
+      # UserName: 'MyCoolUser'
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+      Policies: 
+        - PolicyName: MyCoolPolicy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action:
+                  - 'iam:ListRoles'
+                  - 'iam:ListUsers'
+                Resource: '*'
+  
+  MyInlinePolicy:
+    Type: 'AWS::IAM::Policy'
+    Properties:
+      PolicyName: MyInlinePolicy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: 'ec2:*'
+            Resource: '*'
+      Users:
+        - !Ref MyUser
+
+  MySecondInlinePolicy:
+    Type: 'AWS::IAM::UserPolicy'
+    Properties:
+      UserName: !Ref MyUser
+      PolicyName: MySecondInlinePolicy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: 's3:*'
+            Resource: '*'

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+```
+aws iam create-access-key \
+    --user-name Bob
+```

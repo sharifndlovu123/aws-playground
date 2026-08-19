@@ -1,0 +1,7 @@
+#!/bin/bash
+
+aws cloudformation deploy \
+--stack-name aws-prevent-stack-update \
+--template-file ./template.yaml \
+--capabilities CAPABILITY_NAMED_IAM \
+--region us-east-1

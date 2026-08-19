@@ -1,0 +1,26 @@
+
+{
+   "Statement": [
+        {
+            "Effect": "Allow",
+
+            "Principal": {
+                "AWS": "arn:aws:iam::123456789012:root"
+            },
+
+            "Action": [
+                "s3:GetObject" ,
+                "s3:ListBucket" ,
+                "s3:PutObject"
+            ],
+
+            "Resource": [
+                "arn:aws:s3:::policytesting-with-bucket/*", 
+                "arn:aws:s3:::policytesting-with-bucket/*" 
+            ]
+        }  
+   ]
+}
+
+// Access bucket 
+// Access bucket content

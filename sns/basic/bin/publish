@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+
+aws sns publish \
+    --topic-arn "arn:aws:sns:us-west-2:123456789012:my-topic" \
+    --message file://message.txt

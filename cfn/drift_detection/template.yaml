@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Simple template for testing drift detection'
+
+Resources:
+  MyS3Bucket:
+    Type: 'AWS::S3::Bucket'
+    Properties:
+      BucketName: 'my-drift-detection-bucket-12345'
+      VersioningConfiguration:
+        Status: 'Disabled'
+
+  MyDynamoDBTable:
+    Type: 'AWS::DynamoDB::Table'
+    Properties:
+      TableName: 'SimpleTable'
+      AttributeDefinitions:
+      - AttributeName: 'Id'
+        AttributeType: 'S'
+      KeySchema:
+      - AttributeName: 'Id'
+        KeyType: 'HASH'
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+
+Outputs:
+  BucketName:
+    Description: 'Name of the S3 bucket'
+    Value: !Ref MyS3Bucket
+  TableName:
+    Description: 'Name of the DynamoDB table'
+    Value: !Ref MyDynamoDBTable

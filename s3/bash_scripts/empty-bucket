@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+# Check if AWS CLI is installed
+if ! command -v aws &> /dev/null; then
+    echo "AWS CLI is not installed. Please install it and try again."
+    exit 1
+fi 
+
+
+# Get bucket name from argument
+bucket_name="$1"
+
+# Validate bucket name
+if [[ -z "$bucket_name" ]]; then
+    echo "Usage: ./empty-bucket.sh <bucket-name>"
+    exit 1
+fi
+
+# Confirm deletion
+read -p "Are you sure you want to delete all objects in the bucket '$bucket_name'? (y/n): " -n 1 -r response
+if [[ ! "$response" =~ ^[Yy]$ ]]; then
+    echo "Deletion canceled."
+    exit 0
+fi
+
+# Delete objects from the bucket
+aws s3 rm s3://$bucket_name --recursive
+
+
+echo "Bucket '$bucket_name' emptied successfully."
+
+# ./s3/bash_scripts/empty-bucket djangowfwtes132veftbucket1

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+aws cloudformation deploy \
+--stack-name aws-drfit-detection-testing \
+--template-file ./template.yaml \
+--capabilities CAPABILITY_NAMED_IAM \
+--region us-east-1

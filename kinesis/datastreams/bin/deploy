@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+echo "== deploy kinesis data stream =="
+aws cloudformation deploy --stack-name aws-simple-shard --template-file ./template.yaml --capabilities CAPABILITY_NAMED_IAM

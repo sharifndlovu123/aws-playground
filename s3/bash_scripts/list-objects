@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+echo "== list objects in bucket =="
+
+#  used to check if at least one argument is provided (bucket name)
+if [ -z "$1"]; then
+    echo "There needs to be a bucket name eg. ./bucket my-bucket-name"
+    exit 1
+
+fi
+
+BUCKET_NAME=$1
+aws s3api list-objects --bucket $BUCKET_NAME 
+
+# create ./s3/bash_scripts/list-objects sample-bucket-trial-testing-creation
+
+
+# no location or query is used because we are deleting

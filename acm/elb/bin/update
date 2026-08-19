@@ -1,0 +1,7 @@
+#!/usr/bin/env pwsh
+
+aws cloudformation update-stack `
+  --stack-name ec2-webserver-stack `
+  --template-body file://template.yaml `
+  --capabilities CAPABILITY_NAMED_IAM
+

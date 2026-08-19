@@ -1,0 +1,46 @@
+{
+    "cluster": "aws-ecs-serviceECSCluster",
+    "serviceName": "app2",
+    "taskDefinition": "app",
+    "desiredCount": 1,
+    "launchType": "FARGATE",
+    "enableECSManagedTags": true,
+    "enableExecuteCommand": true,
+    "propagateTags": "SERVICE",
+
+    "networkConfiguration": {
+      "awsvpcConfiguration": {
+        "subnets": [
+          "subnet-08522b13333c4f300",
+          "subnet-0d7db85047f81bd3e"
+        ],
+        "securityGroups": [
+          "sg-0c83e8b5efc0f52ef"
+        ],
+        "assignPublicIp": "ENABLED"
+      }
+    },
+
+    "serviceConnectConfiguration": {
+      "enabled": true,
+      "namespace": "basic",
+      "services": [
+          {
+              "portName": "app",
+              "discoveryName": "app-2",
+              "clientAliases": [
+                  {
+                      "port": 80
+                  }
+              ]
+          }
+      ]
+    },
+
+    "tags": [
+      {
+        "key": "prod",
+        "value": "test"
+      }
+    ]
+  }

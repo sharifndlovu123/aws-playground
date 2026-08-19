@@ -1,0 +1,53 @@
+# AWS CLOUDFORMATION
+# Generall go for YAML or go for json
+
+
+# aleways have this line first
+AWSTemplateFormatVersion: "2010-09-09"
+Description: A simple s3 bucket
+Resources:
+#  is not bucket name merely a reference name
+  S3Bucket:
+# https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-s3-bucket.html
+    Type: AWS::S3::Bucket
+# cfn doesnt require much to create a bucket, the name will be randomized.
+
+    # DeletionPolicy: Retain
+    # Properties:
+    #   AccelerateConfiguration: 
+    #     AccelerateConfiguration
+    #   AccessControl: String
+    #   AnalyticsConfigurations: 
+    #     - AnalyticsConfiguration
+    #   BucketEncryption: 
+    #     BucketEncryption
+    #   BucketName: String
+    #   CorsConfiguration: 
+    #     CorsConfiguration
+    #   IntelligentTieringConfigurations: 
+    #     - IntelligentTieringConfiguration
+    #   InventoryConfigurations: 
+    #     - InventoryConfiguration
+    #   LifecycleConfiguration: 
+    #     LifecycleConfiguration
+    #   LoggingConfiguration: 
+    #     LoggingConfiguration
+    #   MetricsConfigurations: 
+    #     - MetricsConfiguration
+    #   NotificationConfiguration: 
+    #     NotificationConfiguration
+    #   ObjectLockConfiguration: 
+    #     ObjectLockConfiguration
+    #   ObjectLockEnabled: Boolean
+    #   OwnershipControls: 
+    #     OwnershipControls
+    #   PublicAccessBlockConfiguration: 
+    #     PublicAccessBlockConfiguration
+    #   ReplicationConfiguration: 
+    #     ReplicationConfiguration
+    #   Tags: 
+    #     - Tag
+    #   VersioningConfiguration: 
+    #     VersioningConfiguration
+    #   WebsiteConfiguration: 
+    #     WebsiteConfiguration

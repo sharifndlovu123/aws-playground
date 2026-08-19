@@ -1,0 +1,5 @@
+#!/bin/bash
+
+aws dynamodb put-item \
+    --table-name Starships \
+    --item file://item.json 

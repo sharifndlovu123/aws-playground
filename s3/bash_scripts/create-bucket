@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+echo "== create bucket =="
+#  used to check if at least one argument is provided (bucket name)
+if [ -z "$1"]; then
+    echo "There needs to be a bucket name eg. ./bucket my-bucket-name"
+    exit 1
+fi
+
+
+# requires locationConstraint for non us-east-1
+BUCKET_NAME=$1
+aws s3api create-bucket --bucket $BUCKET_NAME \
+--create-bucket-configuration="LocationConstraint=ca-central-1" \
+--query Location \
+--output text
+
+# create ./s3/bash_scripts/create-bucket sample-bucket-trial-testing-creation
+
+# generic output is json, we've broken it down to only show us text in location only
+
+
+
+
+
+
+#us-east-1
+# BUCKET_NAME=$1
+# aws s3api create-bucket --bucket $BUCKET_NAME \
+# --query Location \
+# --output text

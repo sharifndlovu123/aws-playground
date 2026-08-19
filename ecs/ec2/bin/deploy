@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+aws cloudformation deploy --stack-name aws-ecs-testing --template-file ./template.yaml --capabilities CAPABILITY_NAMED_IAM

@@ -1,0 +1,5 @@
+
+s3/bash_scripts/create-bucket
+s3/bash_scripts/delete-bucket
+s3/bash_scripts/list-buckets
+s3/bash_scripts/list-objects

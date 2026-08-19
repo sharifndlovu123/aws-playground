@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+aws cloudformation deploy \
+--stack-name ebs-basic-testing-stack \
+--template-file ./template.yaml \
+--capabilities CAPABILITY_NAMED_IAM \
+--region us-east-1

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+echo 'Print Record'
+
+
+aws kinesis put-record \
+    --stream-name MyKinesisStream \
+    --data $(echo -n "This is a simple string message" | base64) \
+    --partition-key samplepartitionkey
+
+echo "Print Success"
+
+
+
+# previous result
+# {
+#     "ShardId": "shardId-000000000000",
+#     "SequenceNumber": "49656485107565725523404771216361136536639986036128088066"
+# }

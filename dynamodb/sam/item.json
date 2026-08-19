@@ -1,0 +1,17 @@
+{
+  "id": {
+    "S": "123"
+  },
+  "name": {
+    "S": "John Doe"
+  },
+  "age": {
+    "N": "29"
+  },
+  "isActive": {
+    "BOOL": true
+  },
+  "createdAt": {
+    "S": "2024-09-16T12:34:56Z"
+  }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to My Express.js App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #0066cc;
+        }
+        .container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to My Express.js App</h1>
+    <div class="container">
+        <h2>App Information</h2>
+        <p>This page is being served by an Express.js application running on an Amazon EC2 instance.</p>
+        <p>Current date and time: <span id="datetime"></span></p>
+    </div>
+    <div class="container">
+        <h2>About This Page</h2>
+        <p>This is a simple HTML page demonstrating that the Express.js server on this EC2 instance is functioning correctly.</p>
+    </div>
+
+    <script>
+        function updateDateTime() {
+            var now = new Date();
+            document.getElementById('datetime').textContent = now.toLocaleString();
+        }
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+    </script>
+</body>
+</html>

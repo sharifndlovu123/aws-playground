@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: simple bucket
+
+Resources:
+
+  MyS3Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: my-new-bucket-123343443jj-ffjfjfj
+      Tags:
+      - Key: prod
+        Value: test
+
+Outputs:
+  BucketName:
+    Value: !Ref MyS3Bucket
+    Description: S3 Bucket Name
+    Export:
+      Name: !Sub "${AWS::StackName}-BucketName"

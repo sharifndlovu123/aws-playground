@@ -1,0 +1,1 @@
+deploy cfn then add policy the  try change ec2 type to maybe micro or something else and redeploy, it should fail.

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+
+# work_path="s3/event_notifications"
+# bucket=$(terraform output -raw s3_bucket_name)
+
+
+# aws s3 rm "s3://$bucket/queue/queue.json"
+# aws s3 cp "$work_path/tmp/queue.json" "s3://$bucket/queue"
+
+
+
+# work_path="aws-testing-final/s3/event_notifications"
+# bucket=$(terraform output -raw s3_bucket_name)
+
+
+# aws s3 rm "s3://$bucket/queue/queue.json"
+# aws s3 cp "$work_path/tmp/queue.json" "s3://$bucket/queue/queue.json
+
+
+# bucket=$(terraform output -raw s3_bucket_name)
+aws s3 cp queue.json s3://terraform-20241014183322604700000001/queue/queue.json 

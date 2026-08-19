@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: CloudFormation template to create a DynamoDB table with PK and SK
+
+Resources:
+  MyDynamoDBTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: "MyDynamoDBTable"
+      BillingMode: PROVISIONED
+      AttributeDefinitions:
+        - AttributeName: "pk"
+          AttributeType: "S"  # String type for Partition Key
+        - AttributeName: "sk"
+          AttributeType: "S"  # String type for Sort Key
+      KeySchema:
+        - AttributeName: "pk"
+          KeyType: "HASH"  # Partition key
+        - AttributeName: "sk"
+          KeyType: "RANGE"  # Sort key
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 5
+      TableClass: STANDARD  # Table class set to STANDARD

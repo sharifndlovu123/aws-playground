@@ -1,0 +1,5 @@
+#!/bin/bash
+
+aws cloudformation set-stack-policy \
+    --stack-name aws-prevent-stack-update \
+    --stack-policy-body file://stack-policy.json

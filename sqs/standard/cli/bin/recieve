@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+echo "sqs recieve message ==="
+
+
+## recieve
+aws sqs receive-message \
+--queue-url https://sqs.us-east-1.amazonaws.com/123456789012/SampleQueue \
+--attribute-names All \
+--message-attribute-names All \
+--max-number-of-messages 10

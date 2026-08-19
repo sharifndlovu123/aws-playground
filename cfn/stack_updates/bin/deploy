@@ -1,0 +1,9 @@
+#!/bin/bash
+
+echo "== deploy update =="
+aws cloudformation deploy \
+--stack-name aws-stack-update-testing \
+--template-file ./template2.yaml \
+--capabilities CAPABILITY_NAMED_IAM \
+--no-execute-changeset \
+--region us-east-1

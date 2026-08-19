@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+
+aws keyspaces execute-statement --keyspace-name tutorialkeyspace --statement "SELECT * FROM tutorialtable"

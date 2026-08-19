@@ -1,0 +1,7 @@
+#!/usr/bin/env pwsh
+echo 'deploy acm'
+
+aws cloudformation deploy `
+--stack-name ec2-webserver-stack `
+--template-file template.yaml `
+--capabilities CAPABILITY_NAMED_IAM

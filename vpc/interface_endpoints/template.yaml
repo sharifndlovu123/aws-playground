@@ -1,0 +1,129 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Create a simple EC2 instance
+
+Parameters:
+  ImageId:
+    Type: String
+    Default: ami-06b21ccaeff8cd686
+  SubnetId:
+    Type: String
+    Default: subnet-03ce0b841174ed311
+  VpcId:
+    Type: String
+    Default: vpc-0fba4876f92eefd75
+  InstanceType:
+    Type: String
+    Default: t2.micro
+  SG:
+    Type: String
+    Default: sg-0d7d2787040eabea7
+
+Resources:
+  SSMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ec2.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+      - !Ref SSMRole
+
+  # change to default security group
+  # SG:
+  #   Type: AWS::EC2::SecurityGroup
+  #   Properties:
+  #     GroupDescription: Allow HTTP client to host
+  #     SecurityGroupIngress:
+  #     - IpProtocol: -1
+  #       FromPort: -1
+  #       ToPort: -1
+  #       CidrIp: 0.0.0.0/0
+  #     SecurityGroupEgress:
+  #     - IpProtocol: -1
+  #       FromPort: -1
+  #       ToPort: -1
+  #       CidrIp: 0.0.0.0/0
+  #     VpcId: !Ref VpcId
+
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref ImageId
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      NetworkInterfaces:
+      - DeviceIndex: 0
+        SubnetId: !Ref SubnetId
+        Description: Public network interface for IPv4
+        GroupSet:
+        - !Ref SG
+        # AssociatePublicIpAddress: true
+        # public ip addr will noy be needed.
+        DeleteOnTermination: true
+
+  # add endpoints for the ssm, ssm messages, ec2 messages, ec2
+  SSMEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal: "*"
+          Action:
+          - "*"
+          Resource:
+          - "*"
+      ServiceName: com.amazonaws.us-east-1.ssm
+      VpcId: !Ref VpcId
+      SubnetIds: [!Ref SubnetId]
+      PrivateDnsEnabled: true
+      VpcEndpointType: Interface
+
+  EC2MessagesEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal: "*"
+          Action:
+          - "*"
+          Resource:
+          - "*"
+      ServiceName: com.amazonaws.us-east-1.ec2messages
+      SubnetIds: [!Ref SubnetId]
+      VpcId: !Ref VpcId
+      PrivateDnsEnabled: true
+      VpcEndpointType: Interface
+
+  SSMMessagesEndpoint:
+    Type: AWS::EC2::VPCEndpoint
+    Properties:
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal: "*"
+          Action:
+          - "*"
+          Resource:
+          - "*"
+      ServiceName: com.amazonaws.us-east-1.ssmmessages
+      VpcId: !Ref VpcId
+      SubnetIds: [!Ref SubnetId]
+      PrivateDnsEnabled: true
+      VpcEndpointType: Interface
+
+## ensure to add a inbound rule onto the default vpc

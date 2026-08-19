@@ -1,0 +1,168 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Master stack: PathToMasterStackFile'
+
+Parameters:
+  VpcId:
+    Description: ParameterDescription
+    Type: String
+    Default: vpc-0845456ae912ed4c3
+  ImageId:
+    Type: String
+    Default: ami-06b21ccaeff8cd686
+  InstanceType:
+    Type: String
+    Default: t2.micro
+  SubnetId:
+    Type: String
+    Default: subnet-0d7db85047f81bd3e
+
+Resources:
+
+  SSMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ec2.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+      - !Ref SSMRole
+
+  WebServer:
+    DependsOn: WebSG
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref ImageId
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          yum update -y
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "<html><h1>Apache Server Deployed via CloudFormation</h1></html>" > /var/www/html/index.html
+      NetworkInterfaces:
+      - DeviceIndex: 0
+        SubnetId: !Ref SubnetId
+        Description: Public network interface for IPv4
+        GroupSet:
+        - !Ref WebSG
+        AssociatePublicIpAddress: true
+        DeleteOnTermination: true
+
+  ApplicationLoadBalancer:
+    Type: AWS::ElasticLoadBalancingV2::LoadBalancer
+    Properties:
+      #  limit to ipv4
+      IpAddressType: ipv4
+      # Name: String auto gen
+      Scheme: internet-facing
+      SecurityGroups:
+      - !Ref SG
+      Subnets:
+      - subnet-0d7db85047f81bd3e
+      - subnet-00b7df3c32ca04b9b
+      Type: application
+
+  # HTTPlistener:
+  #   Type: "AWS::ElasticLoadBalancingV2::Listener"
+  #   Properties:
+  #     DefaultActions:
+  #     - Type: "redirect"
+  #       RedirectConfig:
+  #         Protocol: "HTTPS"
+  #         Port: 443
+  #         Host: "#{host}"
+  #         Path: "/#{path}"
+  #         Query: "#{query}"
+  #         StatusCode: "HTTP_301"
+  #     LoadBalancerArn: !Ref ApplicationLoadBalancer
+  #     Port: 80
+  #     Protocol: "HTTP"
+
+  # Https requires a certitifcate
+  # HTTPSlistener:
+  #   Type: "AWS::ElasticLoadBalancingV2::Listener"
+  #   Properties:
+  #     DefaultActions:
+  #     - Type: forward
+  #       TargetGroupArn: !Ref TargetGroup
+  #     LoadBalancerArn: !Ref ApplicationLoadBalancer
+  #     Port: 443
+  #     Protocol: "HTTPS"
+
+  HTTPlistener:
+    Type: "AWS::ElasticLoadBalancingV2::Listener"
+    Properties:
+      DefaultActions:
+      - Type: forward
+        TargetGroupArn: !Ref TargetGroup
+      LoadBalancerArn: !Ref ApplicationLoadBalancer
+      Port: 80
+      Protocol: "HTTP"
+
+  TargetGroup:
+    Type: AWS::ElasticLoadBalancingV2::TargetGroup
+    Properties:
+      HealthCheckEnabled: true
+      HealthCheckIntervalSeconds: 30
+      HealthCheckPath: /
+      HealthCheckProtocol: HTTP
+      HealthCheckTimeoutSeconds: 10
+      HealthyThresholdCount: 2
+      Port: 80
+      Protocol: HTTP
+      UnhealthyThresholdCount: 2
+      VpcId: !Ref VpcId
+      TargetType: instance
+      Targets:
+      - Id: !Ref WebServer
+        Port: 80
+
+
+  SG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Alb sg
+      SecurityGroupIngress:
+      - IpProtocol: tcp
+        FromPort: 80
+        ToPort: 80
+        CidrIp: 0.0.0.0/0
+      - IpProtocol: tcp
+        FromPort: 443
+        ToPort: 443
+        CidrIp: 0.0.0.0/0
+      SecurityGroupEgress:
+      - IpProtocol: -1
+        FromPort: -1
+        ToPort: -1
+        CidrIp: 0.0.0.0/0
+      VpcId: !Ref VpcId
+
+  WebSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTP client to host
+      SecurityGroupIngress:
+      - IpProtocol: -1
+        SourceSecurityGroupId: !Ref SG
+        FromPort: 80
+        ToPort: 80
+      SecurityGroupEgress:
+      - IpProtocol: -1
+        FromPort: -1
+        ToPort: -1
+        CidrIp: 0.0.0.0/0
+      VpcId: !Ref VpcId

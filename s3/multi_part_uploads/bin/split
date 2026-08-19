@@ -1,0 +1,16 @@
+#!/bin/bash
+
+input_file="quotes.txt"
+lines_per_file="20"
+output_prefix="splitfile"
+
+if [ -z "$input_file" ]; then
+    echo "Usage: $0 <input_file> [lines_per_file] [output_prefix]"
+    exit 1
+fi
+
+
+
+split -l "$lines_per_file" "$input_file" "$output_prefix"
+
+echo "Split complete. Created files with prefix $output_prefix"

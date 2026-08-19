@@ -1,0 +1,4 @@
+#!/usr/bin/env pwsh
+
+aws cloudformation delete-stack `
+--stack-name ec2-webserver-stack

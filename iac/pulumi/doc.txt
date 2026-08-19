@@ -1,0 +1,32 @@
+type pulumi new -l to see all possible templates
+
+- Step 1 run pulumi new aws python
+you require a pulumi account and provide your token into the cli.
+
+extra info -- 
+give project name, s3-simple sdk
+des: simple description
+stack name:
+region:
+
+
+Files explained
+pulumi yaml for config
+pulumi dev yaml for specifc config (Dev, prod, test) 
+requirements - packages needed
+venv
+
+already has a set s3 bucket creation
+
+- Step 2 Run pulumi up
+used to run new and update.
+and open browser, if credentials fail, add credentials
+if their not working readd credentials
+
+- Step 3 destroy
+destroy stacks resources pulumi destroy -s omenking/project-name,dev
+or destroy whole stack pulumi stack rm omenking/projectname/dev
+add --force to delete all if still not empty.
+
+
+

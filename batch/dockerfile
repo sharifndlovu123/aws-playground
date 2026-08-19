@@ -1,0 +1,8 @@
+FROM python:3.8
+
+WORKDIR /app
+
+COPY app/square.py /app
+
+
+CMD [ "python" , "-u" , "square.py" , "3" ]

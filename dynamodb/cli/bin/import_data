@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Specify the directory containing your JSON files
+DIRECTORY="batches"
+
+# Check if directory exists
+if [ ! -d "$DIRECTORY" ]; then
+    echo "Error: Directory $DIRECTORY does not exist."
+    exit 1
+fi
+
+# Loop through all JSON files in the directory
+shopt -s nullglob
+for file in "$DIRECTORY"/*.json; do
+    if [ -f "$file" ]; then
+        echo "Processing $file"
+        if ! aws dynamodb batch-write-item --request-items file://$file; then
+            echo "Error processing $file"
+        fi
+    else
+        echo "No JSON files found in $DIRECTORY"
+        exit 1
+    fi
+done

@@ -1,0 +1,24 @@
+{
+    "Parts": [
+      {
+        "ETag": "f0b50f43862f149528d6dcae35c4af19",
+        "PartNumber": 1
+      },
+      {
+        "ETag": "e46910f2bca37436758c07bc64cba7b6",
+        "PartNumber": 2
+      },
+      {
+        "ETag": "1b0da7b998c15066dea36d4673688755",
+        "PartNumber": 3
+      },
+      {
+        "ETag": "5a3175063038af0b6e50be8192e74f3c",
+        "PartNumber": 4
+      },
+      {
+        "ETag": "c12f624ed109aa5234be2c6308ddb90d",
+        "PartNumber": 5
+      }
+    ]
+  }

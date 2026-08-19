@@ -1,0 +1,109 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'testing out static website hosting'
+
+Parameters:
+  NakedDomainName:
+    Type: String
+    Default: mindmazelab.com
+
+  WWWBucketDomainName:
+    Type: String
+    Default: www.mindmazelab.com
+
+Resources:
+
+  # bucket
+  NakedBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref NakedDomainName
+      WebsiteConfiguration:
+        RedirectAllRequestsTo:
+          HostName: !Sub www.${NakedDomainName}.s3-website-${AWS::Region}.amazonaws.com
+
+        # routing rule
+
+
+  WWWBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref WWWBucketDomainName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: false
+        RestrictPublicBuckets: false
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+
+        RoutingRules:
+        - RoutingRuleCondition:
+            HttpErrorCodeReturnedEquals: '404'
+            KeyPrefixEquals: contact-us/
+          RedirectRule:
+            # HostName: !Sub www.${NakedDomainName}.s3-website-${AWS::Region}.amazonaws.com
+            ReplaceKeyPrefixWith: contact/
+
+
+
+  # static web hosting
+  # bucket policy, wont be needed for the redirect
+  BucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WWWBucket
+      PolicyDocument:
+        Statement:
+        - Sid: PublicReadForGetBucketObjects
+          Effect: Allow
+          Principal: '*'
+          Action: s3:GetObject
+          Resource: !Sub "arn:aws:s3:::${WWWBucketDomainName}/*"
+
+  # cloudfront distribution
+  # CloudFrontDistribution:
+  #   Type: AWS::CloudFront::Distribution
+  #   Properties:
+  #     DistributionConfig:
+  #       Origins:
+  #         - DomainName: !GetAtt NakedBucket.RegionalDomainName
+  #           Id: myS3Origin
+  #           S3OriginConfig:
+  #             OriginAccessIdentity: ''
+  #       Enabled: 'true'
+  #       DefaultRootObject: index.html
+  #       DefaultCacheBehavior:
+  #         TargetOriginId: XXXXXXXXXX
+  #         ForwardedValues:
+  #           QueryString: 'false'
+  #         TrustedSigners:
+  #           - Self
+  #         ViewerProtocolPolicy: allow-all
+  #       Aliases:
+  #         - mindmazelab.com
+  #         - www.mindmazelab.com
+
+# cloudformation distribution
+
+# route 403 to 404s to spa
+
+## Orgin access control
+
+Outputs:
+  NakedBucketURL:
+    Value:
+
+  WWWBucketURL:
+    Value: !GetAtt
+    - WWWBucket
+    - WebsiteURL
+    Description: URL for website hosted on S3
+
+  NakedBucketURL:
+    Value: !GetAtt
+    - NakedBucket
+    - WebsiteURL
+    Description: URL for website hosted on S3
+
+

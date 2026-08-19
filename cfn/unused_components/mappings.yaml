@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "CloudFormation template with Mappings for AMI selection"
+
+Mappings:
+  RegionMap:
+    us-east-1:
+      AMI: "ami-0c55b159cbfafe1f0"
+    us-west-1:
+      AMI: "ami-0b2f6494ff0b07a0e"
+    eu-west-1:
+      AMI: "ami-07efac79022b86107"
+
+Resources:
+  MyEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Properties:
+      InstanceType: "t2.micro"
+      ImageId: !FindInMap
+      - RegionMap
+      - !Ref "AWS::Region"
+      - AMI
+      KeyName: !Ref EC2KeyPair
+
+Parameters:
+  EC2KeyPair:
+    Description: "The name of the EC2 KeyPair for SSH access"
+    Type: "AWS::EC2::KeyPair::KeyName"
+    ConstraintDescription: "Must be an existing EC2 KeyPair name."
+
+Outputs:
+  InstanceID:
+    Description: "The ID of the EC2 instance"
+    Value: !Ref MyEC2Instance

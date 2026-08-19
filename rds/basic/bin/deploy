@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+echo "== deploy"
+# working with params
+aws cloudformation deploy \
+  --template-file template.yaml \
+  --stack-name MyRDSStack \
+  --parameter-overrides VpcId='vpc-0845456ae912ed4c3' RdsSecretArn='arn:aws:secretsmanager:us-east-1:123456789012:secret:MyRdsPassword-Nu4BBE' SubnetIds="subnet-0d7db85047f81bd3e,subnet-00b7df3c32ca04b9b,subnet-07157de9936624833" WebServerSGGroupId='sg-0a486c9e73f34e832' DBUsername='rootuser' RdsPort='5432' \
+  --region us-east-1 \
+  --capabilities CAPABILITY_NAMED_IAM
+
+

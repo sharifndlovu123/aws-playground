@@ -1,0 +1,42 @@
+#!/usr/bin/env pwsh
+
+# Stop script execution on any error
+# Set-StrictMode -Version Latest
+# $ErrorActionPreference = "Stop"
+
+# # Check if namespace argument is supplied
+# if (-not $args[0]) {
+#     Write-Host "No namespace argument supplied"
+#     Write-Host "This is how we know which TOML file to upload"
+#     exit 1
+# }
+
+# # Get the full root directory path of the current script
+# $root_path = (Get-Location).Path
+# $config_path = Join-Path $root_path "samconfig.toml"
+# Write-Host $config_path
+# Write-Host ""
+
+# # Check if the config file exists
+# if (-not (Test-Path $config_path)) {
+#     Write-Host "$config_path does not exist"
+#     exit 1
+# }
+
+# # Deploy the SAM application
+# Write-Host "== SAM deploy =="
+# sam deploy `
+#   --template-file ".\.aws-sam\build\template.yaml" `
+#   --capabilities "CAPABILITY_IAM" `
+#   --stack-name "inline-lambda-py" `
+#   --config-file $config_path
+
+# Additional SAM deploy command
+Write-Host "== SAM deploy =="
+sam deploy `
+  --template-file ".\.aws-sam\build\packaged.yaml" `
+  --capabilities "CAPABILITY_IAM" `
+  --stack-name "container-stack-package" `
+  --s3-bucket "test-items-bucket12345" `
+  --config-file "C:\Users\shari\Documents\Reboot\AWS Testing\aws-testing-SA\lambda\container\samconfig.toml" `
+  --image-repository "123456789012.dkr.ecr.us-east-1.amazonaws.com/python-container-example" 

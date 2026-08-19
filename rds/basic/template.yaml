@@ -1,0 +1,84 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "CloudFormation template to create an Amazon RDS instance."
+
+Resources:
+  RdsInstance:
+    DeletionPolicy: "Delete"
+    UpdateReplacePolicy: "Delete"
+    Type: "AWS::RDS::DBInstance"
+    Properties: 
+      DBInstanceIdentifier: "mydbinstance"
+      AllocatedStorage: "20"  # Storage size in GB
+      DBInstanceClass: "db.t3.micro"  # RDS instance type
+      Engine: "postgres" 
+      EngineVersion: "16.3"  # Version of the database engine
+      MasterUsername: !Ref DBUsername
+      # MasterUserPassword: !Ref DBPassword
+      MasterUserPassword: !Join ['', ['{{resolve:secretsmanager:', !Ref RdsSecretArn, ':SecretString:password}}']]
+      DBName: "MyDatabase"
+      PubliclyAccessible: false
+      VPCSecurityGroups:
+        - !Ref MyDBSecurityGroup
+      AllowMajorVersionUpgrade: true
+      AutoMinorVersionUpgrade: true
+      EnableIAMDatabaseAuthentication: false
+      BackupRetentionPeriod: !Ref BackupRetentionPeriod
+
+  MyDBSecurityGroup:
+    Type: "AWS::EC2::SecurityGroup"
+    Properties:
+      GroupDescription: "Enable database access"
+      VpcId: !Ref VpcId  # VPC where the RDS instance will reside
+      SecurityGroupIngress:
+        - IpProtocol: "tcp"
+          FromPort: !Ref RdsPort  # MySQL default port (change for other DB engines)
+          ToPort: !Ref RdsPort
+          SourceSecurityGroupId: !Ref WebServerSGGroupId
+
+  DBSubnetGroup:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: "My Subnet group"
+      SubnetIds: !Ref SubnetIds
+   
+Parameters:
+  SubnetIds:
+    Type: CommaDelimitedList
+    Description: "List of Subnet IDs for the RDS instance."
+    Default: "subnet-0d7db85047f81bd3e,subnet-00b7df3c32ca04b9b,subnet-07157de9936624833"
+
+  WebServerSGGroupId: 
+    Description: "The security group ID for the web servers accessing the RDS instance."
+    Type: "String"
+    Default: "sg-0a486c9e73f34e832"
+
+  DBUsername:
+    Description: "The database admin account username."
+    Type: "String"
+    Default: "rootuser"
+
+  VpcId:
+    Description: "The VPC ID where the RDS instance should be created."
+    Type: "AWS::EC2::VPC::Id"
+    Default: "vpc-0845456ae912ed4c3"
+
+  RdsPort:
+    Description: "The port for the RDS instance."
+    Type: "Number"
+    Default: 5432
+
+  BackupRetentionPeriod:
+    Description: "The number of days to retain backups."
+    Type: "Number"
+    Default: 7
+
+  RdsSecretArn:
+    Type: "String"
+    Default: "arn:aws:secretsmanager:us-east-1:123456789012:secret:MyRdsPassword-Nu4BBE"
+
+
+
+Outputs:
+  StackName: 
+    Value: !Ref AWS::StackName
+

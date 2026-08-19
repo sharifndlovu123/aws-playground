@@ -1,0 +1,19 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Master stack: PathToMasterStackFile'
+Transform: 'AWS::Serverless-2016-10-31'
+
+
+Resources:
+  Lambda:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: index.handler
+      Runtime: python3.12
+      PackageType: Zip
+      InlineCode: "def handler(event, context):\n    message = 'Hello {} {}!'.format(event['queryStringParameters']['first_name'],event['queryStringParameters']['last_name'])  \n    res = {\n        \"statusCode\": 200,\n        \"headers\": {\n          \"Content-Type\": \"*/*\"\n        },\n        \"body\": message\n    }\n    return res\n"
+      Events:
+        ApiEvent:
+          Type: Api
+          Properties:
+            Path: /path
+            Method: get

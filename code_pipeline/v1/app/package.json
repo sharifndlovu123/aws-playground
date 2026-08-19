@@ -1,0 +1,13 @@
+{
+    "name": "express-app",
+    "version": "1.0.0",
+    "description": "Simple Express.js app",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "build": "mkdir -p dist && cp -R . dist && rm -rf dist/node_modules"
+    },
+    "dependencies": {
+        "express": "^4.21.1"
+    }
+}

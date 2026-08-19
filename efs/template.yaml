@@ -1,0 +1,226 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Create a simple EC2 instance
+
+Parameters:
+  ImageId:
+    Type: String
+    Default: ami-06b21ccaeff8cd686
+  SubnetId:
+    Type: String
+    Default: subnet-0d7db85047f81bd3e
+  VpcId:
+    Type: String
+    Default: vpc-0845456ae912ed4c3
+  InstanceType:
+    Type: String
+    Default: t2.micro
+
+Resources:
+  FileSystem:
+    Type: 'AWS::EFS::FileSystem'
+    Properties:
+      BackupPolicy:
+        Status: DISABLED
+      PerformanceMode: generalPurpose
+      Encrypted: true
+      # LifecyclePolicies:
+  #   - TransitionToIA: AFTER_30_DAYS
+  #   - TransitionToPrimaryStorageClass: AFTER_1_ACCESS
+  # FileSystemTags:
+  #   - Key: Name
+  #     Value: TestFileSystem
+  # FileSystemPolicy:
+  #   Version: "2012-10-17"
+  #   Statement:
+  #     - Effect: "Allow"
+  #       Action:
+  #         - "elasticfilesystem:ClientMount"
+  #       Principal:
+  #           AWS: 'arn:aws:iam::111122223333:role/EfsReadOnly'
+  # KmsKeyId: !GetAtt 
+  #   - key
+  #   - Arn
+
+  MountTargetResource1:
+    Type: AWS::EFS::MountTarget
+    Properties:
+      FileSystemId: !Ref FileSystem
+      SubnetId: !Ref SubnetId
+      SecurityGroups:
+      - !Ref SG
+
+  SG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Allow HTTP client to host
+      SecurityGroupIngress:
+      - IpProtocol: -1
+        FromPort: -1
+        ToPort: -1
+        CidrIp: 0.0.0.0/0
+      SecurityGroupEgress:
+      - IpProtocol: -1
+        FromPort: -1
+        ToPort: -1
+        CidrIp: 0.0.0.0/0
+      VpcId: !Ref VpcId
+
+  SSMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+        - Effect: Allow
+          Principal:
+            Service: ec2.amazonaws.com
+          Action: sts:AssumeRole
+      ManagedPolicyArns:
+      - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  EC2InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+      - !Ref SSMRole
+
+
+  MyEC2Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref ImageId
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          yum update -y
+          yum install -y amazon-efs-utils
+          yum install -y httpd
+          systemctl start httpd
+          systemctl enable httpd
+          echo "<html><h1>Apache Server Deployed via CloudFormation</h1></html>" > /var/www/html/index.html
+      NetworkInterfaces:
+      - DeviceIndex: 0
+        SubnetId: !Ref SubnetId
+        Description: Public network interface for IPv4
+        GroupSet:
+        - !Ref SG
+        AssociatePublicIpAddress: true
+        DeleteOnTermination: true
+
+  MyEC2Instance2:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      ImageId: !Ref ImageId
+      IamInstanceProfile: !Ref EC2InstanceProfile
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          yum install -y amazon-efs-utils
+
+      NetworkInterfaces:
+      - DeviceIndex: 0
+        SubnetId: !Ref SubnetId
+        Description: Public network interface for IPv4
+        GroupSet:
+        - !Ref SG
+        AssociatePublicIpAddress: true
+        DeleteOnTermination: true
+
+
+
+# MountTargetVPC:
+#   Type: AWS::EC2::VPC
+#   Properties:
+#     CidrBlock: 172.31.0.0/16
+
+# MountTargetSubnetOne:
+#   Type: AWS::EC2::Subnet
+#   Properties:
+#     CidrBlock: 172.31.1.0/24
+#     VpcId: !Ref MountTargetVPC
+#    AvailabilityZone: "us-east-1a"
+
+# MountTargetSubnetTwo:
+#   Type: AWS::EC2::Subnet
+#   Properties:
+#     CidrBlock: 172.31.2.0/24
+#     VpcId: !Ref MountTargetVPC
+#     AvailabilityZone: "us-east-1b"
+
+# MountTargetSubnetThree:
+#   Type: AWS::EC2::Subnet
+#   Properties:
+#     CidrBlock: 172.31.3.0/24
+#     VpcId: !Ref MountTargetVPC
+#     AvailabilityZone: "us-east-1c"
+
+
+# key:
+#   Type: AWS::KMS::Key
+#   Properties:
+#     KeyPolicy:
+#       Version: 2012-10-17
+#       Id: key-default-1
+#       Statement:
+#         - Sid: Allow administration of the key
+#           Effect: Allow
+#           Principal:
+#             AWS: !Join 
+#               - ''
+#               - - 'arn:aws:iam::'
+#                 - !Ref 'AWS::AccountId'
+#                 - ':root'
+#           Action:
+#             - 'kms:*'
+#           Resource: 
+#             - '*'
+
+
+
+# MountTargetResource2:
+#   Type: AWS::EFS::MountTarget
+#   Properties:
+#     FileSystemId: !Ref FileSystemResource
+#     SubnetId: !Ref MountTargetSubnetTwo
+#     SecurityGroups:
+#     - !GetAtt MountTargetVPC.DefaultSecurityGroup
+
+# MountTargetResource3:
+#   Type: AWS::EFS::MountTarget
+#   Properties:
+#     FileSystemId: !Ref FileSystemResource
+#     SubnetId: !Ref MountTargetSubnetThree
+#     SecurityGroups:
+#     - !GetAtt MountTargetVPC.DefaultSecurityGroup
+
+# AccessPointResource:
+#   Type: 'AWS::EFS::AccessPoint'
+#   Properties:
+#     FileSystemId: !Ref FileSystemResource
+#     PosixUser:
+#       Uid: "13234"
+#       Gid: "1322"
+#       SecondaryGids:
+#         - "1344"
+#         - "1452"
+#     RootDirectory:
+#       CreationInfo:
+#         OwnerGid: "708798"
+#         OwnerUid: "7987987"
+#         Permissions: "0755"
+#       Path: "/testcfn/abc"
+
+
+
+
+
+
+
+
+
+
+
+

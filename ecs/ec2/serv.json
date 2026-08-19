@@ -1,0 +1,10 @@
+{
+    "cluster": "aws-ecs-testing2ECSCluster",
+    "serviceName": "app",
+    "taskDefinition": "app",
+    "desiredCount": 1,
+    "launchType": "EC2",
+    "enableECSManagedTags": true,
+    "enableExecuteCommand": true,
+    "propagateTags": "SERVICE"
+  }

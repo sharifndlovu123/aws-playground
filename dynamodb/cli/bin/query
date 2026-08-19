@@ -1,0 +1,9 @@
+#!/bin/bash
+
+aws dynamodb query \
+    --table-name Starships \
+    --key-condition-expression "ShipClass = :C" \
+    --expression-attribute-values file://expression-attributes.json \
+    --return-consumed-capacity TOTAL \
+    --output text
+

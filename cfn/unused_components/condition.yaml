@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "CloudFormation template with Conditions for environment-specific EC2 creation"
+
+Parameters:
+  EnvironmentType:
+    Description: "Choose the environment type"
+    Type: "String"
+    Default: "Development"
+    AllowedValues:
+    - Production
+    - Development
+    ConstraintDescription: "Must be either Production or Development."
+
+Conditions:
+  CreateProdResources: !Equals [!Ref EnvironmentType, "Production"]
+
+Resources:
+  MyEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Condition: CreateProdResources # Only create this instance in Production
+    Properties:
+      InstanceType: "t2.micro"
+      ImageId: "ami-0c55b159cbfafe1f0" # Replace with any valid AMI ID
+      KeyName: !Ref EC2KeyPair
+
+Parameters:
+  EC2KeyPair:
+    Description: "The name of the EC2 KeyPair for SSH access"
+    Type: "AWS::EC2::KeyPair::KeyName"
+    ConstraintDescription: "Must be an existing EC2 KeyPair name."
+
+Outputs:
+  InstanceID:
+    Description: "The ID of the EC2 instance (only if created)"
+    Value: !If
+    - CreateProdResources
+    - !Ref MyEC2Instance
+    - "No instance created in Development"

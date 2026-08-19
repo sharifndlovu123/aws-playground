@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+source "https://rubygems.org"
+
+# gem "rails"
+gem 'aws-sdk-sqs'
+gem 'pry'
+gem 'ox'
+gem 'aws-sdk-s3'
+gem 'aws-sdk-sns'
+gem 'sinatra'
+gem 'puma'
+gem 'rackup'

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+
+aws cloudformation deploy \
+--stack-name spa-s3-static-testing-13442312 \
+--template-file template.yaml \
+--capabilities CAPABILITY_NAMED_IAM

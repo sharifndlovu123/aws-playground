@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+aws cloudformation deploy \
+--stack-name cross-reference-stack-testing-main \
+--template-file cfn/template.yaml \
+--capabilities CAPABILITY_NAMED_IAM

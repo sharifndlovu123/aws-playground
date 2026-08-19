@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+echo "Running Consumer Script"
+
+python consumer.py
+
+echo "Success"

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+
+aws s3 rm s3://stepfunctions-testing-12345/images/eldenring2.jpg
+aws s3 cp eldenring2.jpg s3://stepfunctions-testing-12345/images

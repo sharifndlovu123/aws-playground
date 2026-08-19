@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+echo "sqs send message ==="
+
+
+## send message
+aws sqs send-message \
+  --queue-url https://sqs.us-east-1.amazonaws.com/123456789012/SampleQueue.fifo \
+  --message-body "testing extra message attributes check em out.." \
+  --delay-seconds 10 \
+  --message-attributes file://send-message.json \
+  --message-group-id "group-1" \
+  --message-deduplication-id "unique-id-12345"

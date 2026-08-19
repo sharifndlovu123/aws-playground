@@ -1,0 +1,35 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Updated simple template'
+
+Resources:
+  MyS3Bucket:
+    Type: 'AWS::S3::Bucket'
+    Properties:
+      BucketName: 'myrandom-simple-bucket-testing9118573900-992'
+      VersioningConfiguration:
+        Status: 'Enabled'
+      Tags:
+      - Key: prod
+        Value: test
+
+#   MyDynamoDBTable:
+#     Type: 'AWS::DynamoDB::Table'
+#     Properties:
+#       TableName: 'MySimpleTable'
+#       AttributeDefinitions:
+#       - AttributeName: 'Id'
+#         AttributeType: 'S'
+#       KeySchema:
+#       - AttributeName: 'Id'
+#         KeyType: 'HASH'
+#       ProvisionedThroughput:
+#         ReadCapacityUnits: 5
+#         WriteCapacityUnits: 5
+
+# Outputs:
+#   BucketName:
+#     Description: 'Name of the S3 bucket'
+#     Value: !Ref MyS3Bucket
+#   TableName:
+#     Description: 'Name of the DynamoDB table'
+#     Value: !Ref MyDynamoDBTable

@@ -1,0 +1,28 @@
+{
+    "cluster": "aws-ecs-testingECSCluster",
+    "serviceName": "app",
+    "taskDefinition": "app",
+    "desiredCount": 1,
+    "launchType": "FARGATE",
+    "enableECSManagedTags": true,
+    "enableExecuteCommand": true,
+    "propagateTags": "SERVICE",
+    "networkConfiguration": {
+      "awsvpcConfiguration": {
+        "subnets": [
+          "subnet-08522b13333c4f300",
+          "subnet-0d7db85047f81bd3e"
+        ],
+        "securityGroups": [
+          "sg-0975b612c1592c91c"
+        ],
+        "assignPublicIp": "ENABLED"
+      }
+    },
+    "tags": [
+      {
+        "key": "prod",
+        "value": "test"
+      }
+    ]
+  }

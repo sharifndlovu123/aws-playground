@@ -1,0 +1,14 @@
+{
+    "Role": "arn:aws:iam::123456789012:role/S3-Replication-Example",
+    "Rules": [
+        {
+            "Status": "Enabled",
+            "Priority": 1,
+            "DeleteMarkerReplication": { "Status": "Disabled" },
+            "Filter" : { "Prefix": ""},
+            "Destination": {
+                "Bucket": "arn:aws:s3:::replication-testing-is-fun-12232-destination"
+            }
+        }
+    ]
+}

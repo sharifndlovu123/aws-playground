@@ -1,0 +1,4 @@
+aws cloudformation deploy --stack-name aws-stack-nesting-testing --template-file ./template.yaml --capabilities CAPABILITY_NAMED_IAM --no-execute-changeset --region us-east-1
+
+
+aws cloudformation deploy --stack-name aws-stack-nesting-testing --template-file ./template.yaml --capabilities CAPABILITY_NAMED_IAM --region us-east-1

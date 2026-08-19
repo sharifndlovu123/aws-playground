@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+echo "== Delete VPC =="
+echo "FORMAT REQUIRED - VPC_ID, IGW_ID, SUBNET_ID, ROUTE_TABLE_ID"
+
+if [ -z "$1" ]; then
+    echo "Error: There needs to be a VPC ID."
+    exit 1
+else
+    export VPC_ID="$1"
+fi
+
+if [ -z "$2" ]; then
+    echo "Error: There needs to be an Internet Gateway ID."
+    exit 1
+else
+    export IGW_ID="$2"
+fi
+
+if [ -z "$3" ]; then
+    echo "Error: There needs to be a Subnet ID."
+    exit 1
+else
+    export SUBNET_ID="$3"
+fi
+
+if [ -z "$4" ]; then
+    echo "Error: There needs to be a Route Table ID."
+    exit 1
+else
+    export ROUTE_TBL_ID="$4"
+fi
+
+# Detach IGW
+aws ec2 detach-internet-gateway \
+--internet-gateway-id "$IGW_ID" \
+--vpc-id "$VPC_ID"
+
+echo "Detached Successfully"
+
+# Delete IGW
+aws ec2 delete-internet-gateway \
+--internet-gateway-id "$IGW_ID"
+
+echo "Deleted IGW"
+
+# Delete subnet
+aws ec2 delete-subnet \
+--subnet-id "$SUBNET_ID"
+
+echo "Deleted Subnet"
+
+# Delete route table
+aws ec2 delete-route-table \
+--route-table-id "$ROUTE_TBL_ID"
+
+echo "Deleted Route Table"
+
+# Delete VPC
+aws ec2 delete-vpc --vpc-id "$VPC_ID"
+echo "Deleted VPC"

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+echo "== get latest bucket =="
+
+# aws s3api list-buckets --query "Buckets[].Name"
+
+
+# or sort with jq to sort by dates
+aws s3api list-buckets | jq -r '.Buckets | sort_by(.CreationDate) | reverse | .[0] | .Name' 
+
+
+#  install jq from choco. choco install jq
+
+
+# ./s3/bash_scripts/get-latest-bucket

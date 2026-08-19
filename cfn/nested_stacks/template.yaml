@@ -1,0 +1,8 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Parent stack that creates an S3 bucket and includes a nested stack'
+Resources:
+  Stack:
+    Type: 'AWS::CloudFormation::Stack'
+    Properties:
+      TemplateURL: 'https://myrandom-simple-bucket-testing9118573900-992.s3.amazonaws.com/s3_bucket_template'
+

@@ -1,0 +1,13 @@
+{
+    "Bucket":"videos.example12534322",
+    "Permissions":[
+        {
+            "GranteeType":"Group",
+            "Grantee":"AllUsers",
+            "Access":[
+                "FullControl"
+            ]
+        }
+    ],
+    "StorageClass":"ReducedRedundancy"
+}

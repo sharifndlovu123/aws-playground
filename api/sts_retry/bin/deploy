@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+aws cloudformation deploy \
+--template-file templatedesign.yaml \
+--stack-name my-sts-fun-stack-fixed \
+--capabilities CAPABILITY_IAM 
+
+
+
+# if you get a required capabilities , just add it chdck docs
+
+##ensure correct access

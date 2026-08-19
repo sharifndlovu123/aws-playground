@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+# sample download on linux 
+cd C:/Program Files/Amazon
+curl -L "https://github.com/aws/aws-sam-cli/releases/download/v1.123.0/aws-sam-cli-linux-arm64.zip" -o "samcli.zip"
+unzip samcli.zip -d sam-installation
+sudo ./samcli/install

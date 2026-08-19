@@ -1,0 +1,7 @@
+#!/usr/bin/env pwsh
+
+aws cloudformation update-stack `
+  --stack-name MyDynamoDBStack `
+  --template-body file://template.yaml `
+  --capabilities CAPABILITY_NAMED_IAM
+

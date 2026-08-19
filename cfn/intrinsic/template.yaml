@@ -1,0 +1,89 @@
+# Ref, GetAtt, Sub, Split, and Join.
+
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "CloudFormation template demonstrating Ref, GetAtt, Sub, Split, and Join"
+
+Parameters:
+  InstanceType:
+    Description: "EC2 instance type"
+    Type: "String"
+    Default: "t2.micro"
+    AllowedValues:
+      - t2.micro
+      - t2.small
+      - t2.medium
+    ConstraintDescription: "Must be a valid EC2 instance type."
+
+  EC2KeyPair:
+    Description: "Name of an existing EC2 KeyPair to enable SSH access to the instance"
+    Type: "AWS::EC2::KeyPair::KeyName"
+    ConstraintDescription: "Must be the name of an existing EC2 KeyPair."
+  
+  Subnets:
+    Description: Subnet Ids
+    Type: List<AWS::EC2::Subnet::Id>
+    Default: subnet-1234567890abcdef0, subnet-0987654321fedcba1
+    ConstraintDescription: Must be the id of an existing subnet.
+
+Resources:
+  MyEC2Instance:
+    Type: "AWS::EC2::Instance"
+    Properties:
+      InstanceType: !Ref InstanceType  # Using Ref to get instance type from parameter
+      KeyName: !Ref EC2KeyPair         # Using Ref to get KeyPair name from parameter
+      ImageId: "ami-0c55b159cbfafe1f0" # Example AMI ID (replace with valid one)
+      Tags:
+        - Key: "Name"
+          Value: !Sub "InstanceFor-${AWS::StackName}"  # Using Sub to create a tag
+  
+
+Outputs:
+  InstanceID:
+    Description: "The ID of the EC2 instance"
+    Value: !Ref MyEC2Instance  # Ref to get the EC2 instance ID
+
+  InstancePublicDNS:
+    Description: "Public DNS of the EC2 instance"
+    Value: !GetAtt MyEC2Instance.PublicDnsName  # GetAtt to retrieve the public DNS name
+
+  InstanceAZ:
+    Description: "Availability Zone of the EC2 instance"
+    Value: !GetAtt MyEC2Instance.Placement.AvailabilityZone  # GetAtt to get the AZ
+
+  SshCommand:
+    Description: "SSH command to access the EC2 instance"
+    Value: !Sub "ssh -i ${EC2KeyPair}.pem ec2-user@${MyEC2Instance.PublicDnsName}"  # Sub to build SSH command with instance info
+
+  InstanceRegion:
+    Description: "Region and Availability Zone Info"
+    Value: !Join  # Join to create a string with region and availability zone info
+      - " "
+      - - "Region:"
+        - !Ref "AWS::Region"  # Ref to get the current region
+        - "| Availability Zone:"
+        - !GetAtt MyEC2Instance.Placement.AvailabilityZone
+
+  SplitExample:
+    Description: "Example of how to split a comma-separated string"
+    Value: !Select 0  # Select the first value from the split
+      - !Split  # Split a string by commas
+        - ","
+        - JoinsSubnets
+  
+  JoinsSubnets:
+    Description: Join of subnet Ids
+    Type: String
+    Value: !Join 
+      - ","
+      - !Ref Subnets # Using Join to concatenate subnet IDs
+
+
+  VPCArn:
+    Value:
+      !Sub
+        - "arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:vpc/${VPC}"
+        - VPC: !GetAtt MyEC2Instance.VpcId
+          Region: !Ref "AWS::Region"
+          AccountId: !Ref "AWS::AccountId"
+
+

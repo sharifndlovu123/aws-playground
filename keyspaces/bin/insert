@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+aws keyspaces execute-statement --keyspace-name tutorialkeyspace --statement "INSERT INTO tutorialtable (name, email, age) VALUES ('John', 'john@example.com', 21)"

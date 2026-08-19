@@ -1,0 +1,39 @@
+{
+    "containerDefinitions": [ 
+       { 
+          
+          "essential": true,
+          "image": "123456789012.dkr.ecr.us-east-1.amazonaws.com/simple-testing:test",
+          "logConfiguration": { 
+             "logDriver": "awslogs",
+             "options": { 
+                "awslogs-group" : "/ecs/ecs-ec2-basic",
+                "awslogs-region": "us-east-1",
+                "awslogs-stream-prefix": "app"
+             }
+          },
+          "name": "app",
+          "portMappings": [ 
+             { 
+                "containerPort": 8000,
+                "name": "app",
+
+                "protocol": "tcp"
+             }
+          ]
+       }
+    ],
+    "cpu": "256",
+    "executionRoleArn": "arn:aws:iam::123456789012:role/ecsServiceExecutionRole",
+    "taskRoleArn": "arn:aws:iam::123456789012:role/ecsBasicTaskRole",
+    "family": "app",
+    "memory": "512",
+    "networkMode": "bridge",
+    "runtimePlatform": {
+         "operatingSystemFamily": "LINUX"
+     },
+    "requiresCompatibilities": [ 
+        "EC2" 
+     ]
+ }
+ 

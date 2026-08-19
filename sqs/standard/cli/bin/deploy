@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+echo "deploy sqs standard cloudformation"
+
+aws cloudformation deploy \
+--template-file 'template.yaml' \
+--stack-name simple-sqs-testing-s2tc22k \
+--region us-east-1 \
+--capabilities CAPABILITY_NAMED_IAM
+
+
+
+
+## send message
+aws sqs send-message --queue-url https://sqs.us-east-1.amazonaws.com/80398EXAMPLE/MyQueue --message-body "Information about the largest city in Any Region." --delay-seconds 10 --message-attributes file://send-message.json
+
+
+## recieve
+aws sqs receive-message --queue-url https://sqs.us-east-1.amazonaws.com/80398EXAMPLE/MyQueue --attribute-names All --message-attribute-names All --max-number-of-messages 10

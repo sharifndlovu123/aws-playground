@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+
+echo "deploy sqs standard cloudformation"
+
+aws cloudformation deploy \
+--template-file 'template.yaml' \
+--stack-name 'sqstest-123.fifo' \
+--region us-east-1 \
+--capabilities CAPABILITY_NAMED_IAM

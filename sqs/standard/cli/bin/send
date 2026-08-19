@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+echo "sqs send message ==="
+
+
+## send message
+aws sqs send-message \
+--queue-url https://sqs.us-east-1.amazonaws.com/123456789012/SampleQueue \
+--message-body "testing extra message attributes check em out.."  \
+--delay-seconds 10 \
+--message-attributes file://send-message.json
+
